@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicles of Arda: Middle-earth &amp; Beyond</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (Headings), EB Garamond (Lore), Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0f1412',
+            forestDark: '#161c19',
+            cardDark: '#1b231f',
+            gold: '#d4af37',
+            goldMuted: '#c5a059',
+            parchment: '#f4ecd8',
+            parchmentDark: '#e6d7b9',
+            ink: '#2b2118',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            lore: ['EB Garamond', 'serif'],
+            ui: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f1412;
+      color: #e8e2d5;
+      font-family: 'EB Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle ornate border styling */
+    .ornate-border {
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(212, 175, 55, 0.08);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f7e3a1 0%, #d4af37 50%, #a67c2e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Parchment map container styling */
+    .parchment-bg {
+      background: radial-gradient(circle at 50% 45%, #f6eed9 0%, #eadbc0 65%, #d9c39b 100%);
+      box-shadow: inset 0 0 60px rgba(62, 43, 22, 0.38);
+    }
+
+    /* Glowing map pin pulse */
+    @keyframes pinPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.75;
+      }
+      50% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+    }
+
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 2.4s infinite ease-out;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .map-pin:hover .pin-core {
+      fill: #fff3c4;
+      r: 7;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1412;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2f3b34;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c5a059;
+    }
+
+    /* Subtle starlight animation in Hero */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.9; }
+    }
+    .star {
+      animation: twinkle 4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-parchment">
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <svg class="w-8 h-8 text-gold transition-transform duration-300 group-hover:rotate-12" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2" />
+            <path d="M18 5L20.8 14.5L30 18L20.8 21.5L18 31L15.2 21.5L6 18L15.2 14.5L18 5Z" fill="currentColor" opacity="0.9" />
+          </svg>
+          <div>
+            <span class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text block leading-none">CHRONICLES OF ARDA</span>
+            <span class="font-ui text-[10px] uppercase tracking-[0.2em] text-goldMuted/80 hidden sm:block">Middle-earth &amp; Beyond</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-6 font-ui text-xs uppercase tracking-widest text-stone-300">
+          <a href="#ages" class="hover:text-gold transition-colors">Timeline</a>
+          <a href="#map-section" class="hover:text-gold transition-colors">Interactive Map</a>
+          <a href="#istari" class="hover:text-gold transition-colors">Five Wizards</a>
+          <a href="#realms" class="hover:text-gold transition-colors">Gondor &amp; Arnor</a>
+          <a href="#numenor-aman" class="hover:text-gold transition-colors">Númenor &amp; Valinor</a>
+          <a href="#rings-peoples" class="hover:text-gold transition-colors">Rings &amp; Peoples</a>
+        </nav>
+
+        <!-- Search Bar & Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <div class="relative">
+            <input
+              id="global-search"
+              type="text"
+              placeholder="Search lore, places..."
+              autocomplete="off"
+              class="font-ui text-xs bg-forestDark/90 border border-gold/30 rounded-full pl-8 pr-3 py-1.5 w-40 sm:w-56 text-stone-200 placeholder-stone-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/50 transition-all"
+            />
+            <svg class="w-3.5 h-3.5 text-goldMuted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <!-- Live Search Results Dropdown -->
+            <div id="search-results" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-cardDark border border-gold/40 rounded-xl shadow-2xl overflow-hidden z-50 max-h-80 overflow-y-auto"></div>
+          </div>
+
+          <!-- Auth / User Account Controls -->
+          <div id="auth-nav-controls" class="flex items-center gap-2 font-ui text-xs">
+            <button id="open-login-btn" class="px-3.5 py-1.5 rounded-full bg-gold text-obsidian font-semibold hover:bg-amber-300 transition-colors whitespace-nowrap">
+              Log In
+            </button>
+          </div>
+
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg border border-gold/30 text-gold hover:bg-gold/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-gold/15">
+        <div class="flex flex-col gap-2 font-ui text-xs uppercase tracking-widest text-stone-300">
+          <a href="#ages" class="py-2 px-3 rounded-lg hover:bg-gold/10 hover:text-gold">Ages of Arda</a>
+          <a href="#map-section" class="py-2 px-3 rounded-lg hover:bg-gold/10 hover:text-gold">Interactive Map</a>
+          <a href="#istari" class="py-2 px-3 rounded-lg hover:bg-gold/10 hover:text-gold">The Five Wizards</a>
+          <a href="#realms" class="py-2 px-3 rounded-lg hover:bg-gold/10 hover:text-gold">Gondor &amp; Arnor</a>
+          <a href="#numenor-aman" class="py-2 px-3 rounded-lg hover:bg-gold/10 hover:text-gold">Númenor &amp; The Undying Lands</a>
+          <a href="#rings-peoples" class="py-2 px-3 rounded-lg hover:bg-gold/10 hover:text-gold">Rings &amp; Peoples</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden border-b border-gold/20">
+    <!-- Atmospheric SVG Starfield & Mountains -->
+    <div class="absolute inset-0 pointer-events-none opacity-45">
+      <svg class="w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 520">
+        <defs>
+          <radialGradient id="heroGlow" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#d4af37" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#0f1412" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="520" fill="url(#heroGlow)" />
+        <!-- Stars -->
+        <circle class="star" cx="180" cy="80" r="1.4" fill="#f7e3a1" style="animation-delay:0s" />
+        <circle class="star" cx="340" cy="140" r="1.1" fill="#f7e3a1" style="animation-delay:1.1s" />
+        <circle class="star" cx="520" cy="60" r="1.6" fill="#f7e3a1" style="animation-delay:0.5s" />
+        <circle class="star" cx="760" cy="95" r="1.3" fill="#f7e3a1" style="animation-delay:1.8s" />
+        <circle class="star" cx="980" cy="70" r="1.5" fill="#f7e3a1" style="animation-delay:0.9s" />
+        <circle class="star" cx="1220" cy="120" r="1.2" fill="#f7e3a1" style="animation-delay:2.2s" />
+        <circle class="star" cx="1320" cy="55" r="1.7" fill="#f7e3a1" style="animation-delay:1.4s" />
+        <!-- Distant Mountain Silhouette -->
+        <path d="M0 520 L0 390 L160 310 L290 370 L460 250 L620 355 L780 230 L950 340 L1140 270 L1300 360 L1440 295 L1440 520 Z" fill="#141b17" opacity="0.85" />
+      </svg>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+      <p class="font-ui text-xs uppercase tracking-[0.35em] text-goldMuted mb-4">An Interactive Lore Compendium of Arda</p>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide gold-gradient-text mb-6 leading-tight">
+        Middle-earth &amp; Beyond
+      </h1>
+      <p class="max-w-3xl mx-auto text-lg sm:text-xl text-stone-300 leading-relaxed mb-8">
+        Journey from the starlit shores of the Undying Lands across the sunken isle of Númenor to the towering white spires of Gondor and the shadowed peaks of Mordor. Explore the Ages of the World, the Five Istari, and the Realms in Exile.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-ui text-xs uppercase tracking-widest">
+        <a href="#map-section" class="px-6 py-3 rounded-full bg-gold text-obsidian font-semibold hover:bg-amber-300 transition-all shadow-lg shadow-gold/20">
+          Explore Interactive Map
+        </a>
+        <a href="#istari" class="px-6 py-3 rounded-full border border-gold/50 text-gold hover:bg-gold/10 transition-all">
+          Meet the Five Wizards
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 1. AGES OF ARDA TIMELINE ==================== -->
+  <section id="ages" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10">
+      <span class="font-ui text-xs uppercase tracking-[0.25em] text-goldMuted">Chronology of the World</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-parchment mt-1">The Ages of Arda</h2>
+      <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-3"></div>
+    </div>
+
+    <!-- Interactive Timeline Buttons -->
+    <div id="age-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8 font-ui">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Selected Age Details Card -->
+    <div id="age-detail-card" class="ornate-border bg-cardDark/90 rounded-2xl p-6 sm:p-8 transition-all">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== 2. INTERACTIVE MAP OF MIDDLE-EARTH ==================== -->
+  <section id="map-section" class="py-16 border-y border-gold/20 bg-forestDark/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-ui text-xs uppercase tracking-[0.25em] text-goldMuted">Cartography of the Westlands &amp; Belegaer</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-parchment mt-1">Interactive Map of Middle-earth</h2>
+          <p class="text-stone-400 mt-1 text-base">Click any glowing landmark pin to inspect its history, drag to pan, or use the layer toggles below.</p>
+        </div>
+
+        <!-- Map Layer Toggles & Zoom Controls -->
+        <div class="flex flex-wrap items-center gap-2 font-ui text-xs">
+          <button id="toggle-realms" class="px-3 py-2 rounded-lg border border-gold/50 bg-gold/20 text-gold transition-colors">
+            Realms &amp; Regions
+          </button>
+          <button id="toggle-pins" class="px-3 py-2 rounded-lg border border-gold/50 bg-gold/20 text-gold transition-colors">
+            Landmarks (20)
+          </button>
+          <button id="toggle-roads" class="px-3 py-2 rounded-lg border border-gold/50 bg-gold/20 text-gold transition-colors">
+            Roads &amp; Fellowship Path
+          </button>
+          <button id="toggle-route" class="px-3 py-2 rounded-lg border border-gold/50 bg-gold/20 text-gold transition-colors">
+            Straight Road
+          </button>
+          <div class="flex items-center border border-gold/30 rounded-lg overflow-hidden bg-obsidian/70 ml-1">
+            <button id="zoom-in" class="px-3 py-2 text-gold hover:bg-gold/15" title="Zoom In">+</button>
+            <button id="zoom-out" class="px-3 py-2 text-gold hover:bg-gold/15 border-x border-gold/20" title="Zoom Out">&minus;</button>
+            <button id="zoom-reset" class="px-3 py-2 text-stone-300 hover:text-gold hover:bg-gold/15" title="Reset View">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map + Lore Side Panel Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- SVG Map Viewport -->
+        <div class="lg:col-span-8 ornate-border rounded-2xl overflow-hidden relative parchment-bg select-none">
+          <!-- Hover Tooltip -->
+          <div id="map-tooltip" class="hidden pointer-events-none absolute z-30 px-3 py-1.5 rounded-lg bg-obsidian/95 border border-gold/50 text-parchment shadow-xl font-ui text-xs">
+            <div id="tooltip-name" class="font-display font-semibold text-gold"></div>
+            <div id="tooltip-realm" class="text-[11px] text-stone-300"></div>
+          </div>
+
+          <div id="map-viewport" class="w-full h-[460px] sm:h-[580px] cursor-grab active:cursor-grabbing overflow-hidden relative">
+            <svg id="middle-earth-svg" viewBox="0 0 1200 760" class="w-full h-full">
+              <defs>
+                <!-- Subtle parchment grain & sea pattern -->
+                <linearGradient id="seaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c3d3ce" stop-opacity="0.78" />
+                  <stop offset="55%" stop-color="#d4ddd2" stop-opacity="0.6" />
+                  <stop offset="100%" stop-color="#e3dcc6" stop-opacity="0.38" />
+                </linearGradient>
+                <linearGradient id="mtnShade" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#b59d7c" />
+                  <stop offset="55%" stop-color="#8b7355" />
+                  <stop offset="100%" stop-color="#614d36" />
+                </linearGradient>
+                <linearGradient id="mordorMtn" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6e5c55" />
+                  <stop offset="100%" stop-color="#3d302c" />
+                </linearGradient>
+                <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#3b2c1a" flood-opacity="0.35" />
+                </filter>
+              </defs>
+
+              <!-- Pan/Zoom Group -->
+              <g id="map-canvas" transform="translate(0,0) scale(1)">
+                <!-- Great Sea (Belegaer) Background -->
+                <rect x="0" y="0" width="1200" height="760" fill="url(#seaGrad)" />
+
+                <!-- Subtle Sea Wave Lines & Cartographic Grid -->
+                <g stroke="#7b8f8c" stroke-width="1" fill="none" opacity="0.38">
+                  <path d="M90 190 q18 -8 36 0 t36 0" />
+                  <path d="M150 375 q20 -8 40 0 t40 0" />
+                  <path d="M105 585 q18 -7 36 0 t36 0" />
+                  <path d="M310 645 q20 -8 40 0 t40 0" />
+                  <path d="M270 140 q18 -7 36 0 t36 0" />
+                  <path d="M230 435 q16 -6 32 0 t32 0" />
+                  <path d="M350 540 q18 -7 36 0 t36 0" />
+                </g>
+
+                <!-- Valinor / Undying Lands Crescent Shore & Tol Eressëa -->
+                <g id="valinor-mist">
+                  <path d="M0 70 C75 105, 105 205, 82 325 C65 420, 95 510, 35 630 L0 660 Z" fill="#f1e8ce" stroke="#9e8249" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.9" />
+                  <!-- Pelóri Mountains in Aman -->
+                  <g fill="#c2ab7d" stroke="#856b38" stroke-width="1" opacity="0.7">
+                    <polygon points="16,220 30,192 44,220" />
+                    <polygon points="20,268 38,232 56,268" />
+                    <polygon points="18,315 34,285 50,315" />
+                  </g>
+                  <!-- Tol Eressëa (Lonely Isle) -->
+                  <path d="M108 265 C120 254, 136 262, 132 277 C126 288, 106 286, 104 274 Z" fill="#efe6cc" stroke="#9e8249" stroke-width="1.2" opacity="0.88" />
+                  <circle cx="54" cy="270" r="30" fill="#d4af37" opacity="0.15" />
+                </g>
+
+                <!-- Sunken Star-Isle of Númenor (Outline in the Western Sea) -->
+                <g opacity="0.78">
+                  <path d="M185 452 L199 484 L233 488 L207 510 L216 542 L185 524 L154 542 L163 510 L137 488 L171 484 Z"
+                    fill="#d7c9a8" stroke="#7d643d" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="185" cy="502" r="4" fill="none" stroke="#7d643d" stroke-width="1" />
+                </g>
+
+                <!-- Main Middle-earth Continent Coastline -->
+                <path d="
+                  M 368 48
+                  L 1164 48
+                  L 1164 714
+                  L 755 714
+                  C 712 686, 672 662, 638 622
+                  C 605 586, 575 566, 535 546
+                  C 495 522, 464 495, 452 460
+                  C 438 420, 408 385, 384 365
+                  C 350 335, 364 295, 395 268
+                  C 412 252, 392 230, 365 236
+                  C 340 242, 332 212, 355 182
+                  C 374 150, 350 110, 368 48 Z"
+                  fill="#efe3c6" stroke="#6c5234" stroke-width="2.5" filter="url(#softShadow)" />
+
+                <!-- Inland Seas & Lakes (Lake Evendim, Sea of Rhûn, Sea of Núrnen) -->
+                <g fill="#a9c2c6" stroke="#5c7d87" stroke-width="1.3" opacity="0.82">
+                  <!-- Lake Evendim (Nenuial) -->
+                  <ellipse cx="486" cy="186" rx="14" ry="9" />
+                  <!-- Sea of Rhûn -->
+                  <path d="M1005 330 C1038 318, 1068 345, 1055 384 C1040 412, 998 408, 988 376 C982 352, 990 336, 1005 330 Z" />
+                  <!-- Sea of Núrnen (Mordor) -->
+                  <ellipse cx="955" cy="596" rx="30" ry="15" fill="#7d8f8b" stroke="#4f5b58" />
+                </g>
+
+                <!-- Textured Forest Regions with Stylized Tree Clusters -->
+                <g opacity="0.62">
+                  <!-- Mirkwood / Greenwood -->
+                  <path d="M770 165 C845 148, 898 186, 888 278 C876 350, 818 372, 776 334 C750 282, 746 202, 770 165 Z" fill="#5e7550" stroke="#3f5234" stroke-width="1.2" />
+                  <!-- Lothlórien (Golden Wood) -->
+                  <ellipse cx="690" cy="340" rx="28" ry="20" fill="#c2a442" stroke="#856b22" stroke-width="1" />
+                  <!-- Fangorn Forest -->
+                  <ellipse cx="660" cy="408" rx="30" ry="22" fill="#5a704c" stroke="#3f5234" stroke-width="1" />
+                  <!-- Old Forest -->
+                  <ellipse cx="508" cy="264" rx="18" ry="12" fill="#688057" stroke="#465939" stroke-width="1" />
+                  <!-- Stylized Tree-Cluster Dots/Crowns -->
+                  <g fill="#384d2d" opacity="0.65">
+                    <circle cx="792" cy="205" r="5" /><circle cx="804" cy="200" r="6" /><circle cx="816" cy="208" r="5" />
+                    <circle cx="838" cy="235" r="6" /><circle cx="852" cy="242" r="5" /><circle cx="826" cy="246" r="5" />
+                    <circle cx="795" cy="278" r="6" /><circle cx="810" cy="288" r="5" /><circle cx="842" cy="296" r="6" />
+                    <circle cx="815" cy="322" r="5" /><circle cx="788" cy="312" r="5" />
+                    <circle cx="652" cy="404" r="5" /><circle cx="665" cy="400" r="5" /><circle cx="660" cy="414" r="5" />
+                    <circle cx="504" cy="262" r="3.5" /><circle cx="512" cy="266" r="3.5" />
+                  </g>
+                </g>
+
+                <!-- Detailed River Systems -->
+                <g fill="none" stroke="#5382a1" stroke-linecap="round" opacity="0.86">
+                  <!-- Brandywine (Baranduin) -->
+                  <path d="M486 195 C490 228, 495 268, 472 325 C456 362, 444 398, 428 432" stroke-width="2.2" />
+                  <!-- Bruinen (Loudwater) -->
+                  <path d="M638 205 C622 220, 600 245, 574 285 C552 320, 520 360, 488 410" stroke-width="1.7" />
+                  <!-- Great River Anduin + Ethir Anduin Delta -->
+                  <path d="M722 115 C728 188, 732 268, 722 340 C715 410, 745 470, 780 538 C794 574, 772 618, 732 658" stroke-width="3.2" />
+                  <path d="M752 638 C742 654, 725 668, 714 676" stroke-width="1.8" />
+                  <path d="M752 638 C756 656, 748 672, 744 684" stroke-width="1.8" />
+                  <!-- River Isen -->
+                  <path d="M618 422 C592 458, 562 496, 534 544" stroke-width="1.9" />
+                  <!-- River Running (Celduin) to Sea of Rhûn -->
+                  <path d="M896 178 C912 208, 938 250, 965 292 C982 315, 995 328, 1004 338" stroke-width="2" />
+                </g>
+
+                <!-- Illustrated Mountain Chains with Shaded Peaks -->
+                <g stroke="#523e27" stroke-width="1.3" stroke-linejoin="round">
+                  <!-- Ered Luin (Blue Mountains) -->
+                  <g fill="#7d8fa1">
+                    <polygon points="392,142 405,114 418,142" />
+                    <polygon points="396,178 410,148 424,178" />
+                    <polygon points="388,216 402,186 416,216" />
+                    <polygon points="402,242 414,218 426,242" />
+                  </g>
+                  <!-- Grey Mountains (Ered Mithrin) -->
+                  <g fill="url(#mtnShade)">
+                    <polygon points="712,112 728,86 744,112" />
+                    <polygon points="750,110 768,82 786,110" />
+                    <polygon points="792,114 810,88 828,114" />
+                    <polygon points="834,118 850,94 866,118" />
+                  </g>
+                  <!-- Iron Hills -->
+                  <g fill="url(#mtnShade)">
+                    <polygon points="948,186 964,162 980,186" />
+                    <polygon points="974,192 992,166 1010,192" />
+                    <polygon points="1002,196 1018,172 1034,196" />
+                  </g>
+                  <!-- Hithaeglir (Misty Mountains) -->
+                  <g fill="url(#mtnShade)">
+                    <polygon points="642,122 658,92 674,122" />
+                    <polygon points="638,166 655,134 672,166" />
+                    <polygon points="634,216 650,184 666,216" />
+                    <polygon points="628,266 645,234 662,266" />
+                    <polygon points="622,316 638,282 654,316" />
+                    <polygon points="614,366 632,332 648,366" />
+                    <polygon points="608,416 624,384 640,416" />
+                  </g>
+                  <!-- Ered Nimrais (White Mountains) -->
+                  <g fill="#cfc5b4">
+                    <polygon points="562,516 580,488 598,516" />
+                    <polygon points="612,522 632,492 652,522" />
+                    <polygon points="668,528 688,496 708,528" />
+                    <polygon points="722,535 740,506 758,535" />
+                  </g>
+                  <!-- Ephel Dúath & Ered Lithui (Mordor) -->
+                  <g fill="url(#mordorMtn)">
+                    <polygon points="842,494 860,466 878,494" />
+                    <polygon points="888,492 908,462 928,492" />
+                    <polygon points="938,494 958,466 978,494" />
+                    <polygon points="984,500 1002,474 1020,500" />
+                    <polygon points="840,544 856,516 872,544" />
+                    <polygon points="846,596 862,570 878,596" />
+                    <polygon points="878,632 896,608 914,632" />
+                  </g>
+                  <!-- Erebor (Lonely Mountain) -->
+                  <polygon points="875,180 895,140 915,180" fill="url(#mtnShade)" />
+                </g>
+
+                <!-- Layer: Major Roads & Fellowship Path -->
+                <g id="layer-roads" fill="none" stroke-linecap="round">
+                  <!-- Great East Road (Grey Havens -> Shire -> Bree -> Weathertop -> Rivendell) -->
+                  <path d="M398 258 L472 248 L524 246 L562 238 L610 222" stroke="#8a6234" stroke-width="2" stroke-dasharray="4 4" opacity="0.85" />
+                  <!-- Fellowship Path (Rivendell -> Moria -> Lothlórien -> Anduin -> Gondor -> Mount Doom) -->
+                  <path d="M610 222 C628 255, 636 288, 642 318 C658 328, 675 335, 690 340 C715 365, 724 425, 738 478 C758 515, 775 538, 825 536 C856 534, 878 534, 896 535"
+                    stroke="#a83226" stroke-width="2.2" stroke-dasharray="6 4" opacity="0.85" />
+                </g>
+
+                <!-- Layer: Sea Route to Valinor (The Straight Road) -->
+                <g id="layer-route">
+                  <path d="M398 258 C295 245, 195 250, 72 270" fill="none" stroke="#b58926" stroke-width="2.2" stroke-dasharray="7 5" />
+                  <polygon points="66,270 80,264 78,276" fill="#b58926" />
+                  <text x="235" y="236" text-anchor="middle" font-family="Cinzel, serif" font-size="11" fill="#7c5d1a" letter-spacing="2" font-style="italic">THE STRAIGHT ROAD</text>
+                </g>
+
+                <!-- Layer: Realms & Regions Typography -->
+                <g id="layer-realms" font-family="Cinzel, serif" fill="#4f3b26" opacity="0.82" pointer-events="none">
+                  <text x="512" y="156" font-size="15" font-weight="700" letter-spacing="4">ARNOR</text>
+                  <text x="485" y="302" font-size="12" letter-spacing="2">ERIADOR</text>
+                  <text x="745" y="130" font-size="10" letter-spacing="2" fill="#5e4d38">GREY MOUNTAINS</text>
+                  <text x="816" y="256" font-size="13" font-weight="600" letter-spacing="3" fill="#273a20">MIRKWOOD</text>
+                  <text x="1024" y="370" text-anchor="middle" font-size="10" letter-spacing="2" fill="#3a5963">SEA OF RHÛN</text>
+                  <text x="680" y="466" font-size="14" font-weight="700" letter-spacing="3">ROHAN</text>
+                  <text x="692" y="592" font-size="16" font-weight="700" letter-spacing="4">GONDOR</text>
+                  <text x="908" y="566" font-size="16" font-weight="700" letter-spacing="4" fill="#5e211b">MORDOR</text>
+                  <text x="195" y="340" font-size="13" letter-spacing="4" fill="#466166" font-style="italic">BELEGAER</text>
+                  <text x="185" y="564" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="2" fill="#5e492a">NÚMENOR (SUNKEN)</text>
+                  <text x="52" y="328" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="#7c5d1a">VALINOR</text>
+                  <text x="120" y="298" text-anchor="middle" font-size="8.5" letter-spacing="1" fill="#7c5d1a">TOL ERESSËA</text>
+                </g>
+
+                <!-- Cartographic Border Frame, Compass Rose & Scale Bar -->
+                <g pointer-events="none">
+                  <rect x="10" y="10" width="1180" height="740" fill="none" stroke="#7d623b" stroke-width="2" opacity="0.55" />
+                  <rect x="16" y="16" width="1168" height="728" fill="none" stroke="#7d623b" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.45" />
+
+                  <!-- Scale Bar -->
+                  <g transform="translate(870, 692)" opacity="0.78">
+                    <line x1="0" y1="0" x2="140" y2="0" stroke="#4f3b26" stroke-width="2" />
+                    <line x1="0" y1="-5" x2="0" y2="5" stroke="#4f3b26" stroke-width="2" />
+                    <line x1="70" y1="-4" x2="70" y2="4" stroke="#4f3b26" stroke-width="1.5" />
+                    <line x1="140" y1="-5" x2="140" y2="5" stroke="#4f3b26" stroke-width="2" />
+                    <text x="0" y="-10" font-family="Cinzel, serif" font-size="9" fill="#4f3b26">0</text>
+                    <text x="62" y="-10" font-family="Cinzel, serif" font-size="9" fill="#4f3b26">250</text>
+                    <text x="122" y="-10" font-family="Cinzel, serif" font-size="9" fill="#4f3b26">500 mi</text>
+                  </g>
+
+                  <!-- Compass Rose -->
+                  <g transform="translate(1095, 650)" opacity="0.78">
+                    <circle cx="0" cy="0" r="34" fill="none" stroke="#6c5234" stroke-width="1.3" />
+                    <circle cx="0" cy="0" r="28" fill="none" stroke="#6c5234" stroke-width="0.7" stroke-dasharray="2 2" />
+                    <path d="M0 -30 L6 -6 L30 0 L6 6 L0 30 L-6 6 L-30 0 L-6 -6 Z" fill="#8b6b3e" />
+                    <path d="M0 -20 L3 -3 L20 0 L3 3 L0 20 L-3 3 L-20 0 L-3 -3 Z" fill="#f4ecd8" opacity="0.65" />
+                    <text x="0" y="-38" text-anchor="middle" font-family="Cinzel, serif" font-size="11" font-weight="700" fill="#4f3b26">N</text>
+                  </g>
+                </g>
+
+                <!-- Layer: Clickable Landmark Pins (Populated via JS) -->
+                <g id="layer-pins"></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Slide-in / Side Lore Panel -->
+        <div class="lg:col-span-4 ornate-border bg-cardDark/95 rounded-2xl p-6 flex flex-col justify-between">
+          <div id="map-lore-panel">
+            <!-- Default / Active Location Content populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. THE FIVE WIZARDS (THE ISTARI) ==================== -->
+  <section id="istari" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10">
+      <span class="font-ui text-xs uppercase tracking-[0.25em] text-goldMuted">Emissaries of the Valar</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-parchment mt-1">The Five Wizards (The Istari)</h2>
+      <p class="max-w-2xl mx-auto text-stone-400 mt-2 text-lg">
+        Sent from Valinor around T.A. 1000 clad in the bodies of aged men, the Heren Istarion were tasked to counsel and rally the Free Peoples against the rising Shadow of Sauron.
+      </p>
+      <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-4"></div>
+    </div>
+
+    <!-- Wizard Selector Cards -->
+    <div id="wizard-selector" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Deep-Dive Wizard Profile -->
+    <div id="wizard-detail" class="ornate-border bg-cardDark/90 rounded-2xl p-6 sm:p-8 mb-10">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="ornate-border bg-cardDark/75 rounded-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-gold/20 bg-obsidian/50">
+        <h3 class="font-display text-lg text-gold">Order of the Istari — Quick Reference</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse font-ui text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-gold/20 text-goldMuted uppercase tracking-wider bg-obsidian/30">
+              <th class="py-3 px-4">Wizard</th>
+              <th class="py-3 px-4">Quenya Name</th>
+              <th class="py-3 px-4">Valar Patron</th>
+              <th class="py-3 px-4">Color</th>
+              <th class="py-3 px-4">Dwelling / Domain</th>
+              <th class="py-3 px-4">Fate</th>
+            </tr>
+          </thead>
+          <tbody id="wizard-table-body" class="divide-y divide-gold/10 text-stone-300">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. GONDOR & ARNOR (REALMS IN EXILE) ==================== -->
+  <section id="realms" class="py-16 border-y border-gold/20 bg-forestDark/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="font-ui text-xs uppercase tracking-[0.25em] text-goldMuted">The Realms in Exile</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-parchment mt-1">Gondor &amp; Arnor</h2>
+        <p class="max-w-2xl mx-auto text-stone-400 mt-2 text-lg">
+          Founded in S.A. 3320 by Elendil the Tall and his sons Isildur and Anárion after the Downfall of Númenor, preserving the glory of Westernesse in Middle-earth.
+        </p>
+        <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-4"></div>
+      </div>
+
+      <!-- Realm Switcher Tabs -->
+      <div class="flex justify-center gap-3 mb-8 font-ui text-xs uppercase tracking-widest">
+        <button data-realm="arnor" class="realm-tab px-5 py-2.5 rounded-full border border-gold/40 transition-all">Arnor (North Kingdom)</button>
+        <button data-realm="gondor" class="realm-tab px-5 py-2.5 rounded-full border border-gold/40 transition-all">Gondor (South Kingdom)</button>
+        <button data-realm="both" class="realm-tab px-5 py-2.5 rounded-full border border-gold/40 transition-all">Side-by-Side</button>
+      </div>
+
+      <!-- Realm Content Container -->
+      <div id="realm-content" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Key Relics & Symbols Showcase -->
+      <div>
+        <h3 class="font-display text-2xl text-gold text-center mb-6">Key Relics &amp; Symbols of the Dúnedain</h3>
+        <div id="relics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. NÚMENOR & THE UNDYING LANDS ==================== -->
+  <section id="numenor-aman" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10">
+      <span class="font-ui text-xs uppercase tracking-[0.25em] text-goldMuted">Across the Sundering Seas</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-parchment mt-1">Númenor &amp; The Undying Lands</h2>
+      <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-3"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Númenor Card -->
+      <article class="ornate-border bg-cardDark/90 rounded-2xl p-6 sm:p-8 flex flex-col">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.9 6.6L22 9.2l-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6L12 2z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-ui text-[11px] uppercase tracking-widest text-goldMuted">Elenna &bull; Westernesse</span>
+            <h3 class="font-display text-2xl text-parchment">Númenor</h3>
+          </div>
+        </div>
+
+        <p class="text-stone-300 text-lg leading-relaxed mb-5">
+          Raised from the Great Sea by the Valar at the dawn of the Second Age, the five-pointed star-shaped isle of <strong class="text-parchment">Númenor</strong> was gifted to the Edain for their valor against Morgoth. At its heart rose <strong class="text-parchment">Meneltarma</strong>, the Pillar of Heaven, where the Kings offered silent reverence to Eru Ilúvatar, above the golden capital of <strong class="text-parchment">Armenelos</strong>.
+        </p>
+
+        <div class="space-y-3 text-base text-stone-300 border-t border-gold/15 pt-4 mt-auto">
+          <div class="bg-obsidian/45 rounded-xl p-3.5 border border-gold/10">
+            <h4 class="font-display text-sm text-gold mb-1">Kings' Men vs. The Faithful (Elendili)</h4>
+            <p class="text-sm text-stone-300">As the shadow of envy over Elvish immortality grew, Númenor fractured into two factions: the proud <strong>Kings' Men</strong>, who resented the Ban of the Valar, and the <strong>Faithful</strong> (led by the Lords of Andúnië), who remained friends to the Elves.</p>
+          </div>
+          <div class="bg-obsidian/45 rounded-xl p-3.5 border border-gold/10">
+            <h4 class="font-display text-sm text-gold mb-1">The Akallabêth (Downfall, S.A. 3319)</h4>
+            <p class="text-sm text-stone-300">Captured by <strong>Ar-Pharazôn the Golden</strong>, Sauron corrupted the realm from within and goaded the King into invading Valinor. Eru Ilúvatar bent the world into a sphere, swallowing Númenor beneath the waves; only <strong>Elendil and the Faithful</strong> escaped in nine ships.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- The Undying Lands Card -->
+      <article class="ornate-border bg-cardDark/90 rounded-2xl p-6 sm:p-8 flex flex-col">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v18M3 12h18" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-ui text-[11px] uppercase tracking-widest text-goldMuted">Aman &bull; Valinor &amp; Tol Eressëa</span>
+            <h3 class="font-display text-2xl text-parchment">The Undying Lands</h3>
+          </div>
+        </div>
+
+        <p class="text-stone-300 text-lg leading-relaxed mb-5">
+          Far across Belegaer lies <strong class="text-parchment">Aman</strong>, home of the <strong class="text-parchment">Valar</strong> (the angelic Powers who shaped Arda) and their attendants, the <strong class="text-parchment">Maiar</strong>. Crowned by Mount Taniquetil, Valinor was once lit by the <strong class="text-parchment">Two Trees</strong>—silver <em>Telperion</em> and golden <em>Laurelin</em>—while off its eastern coast lies the Elven haven of <strong class="text-parchment">Tol Eressëa</strong>.
+        </p>
+
+        <div class="space-y-3 text-base text-stone-300 border-t border-gold/15 pt-4 mt-auto">
+          <div class="bg-obsidian/45 rounded-xl p-3.5 border border-gold/10">
+            <h4 class="font-display text-sm text-gold mb-1">The Ban of the Valar &amp; The Straight Road</h4>
+            <p class="text-sm text-stone-300">The land does not grant immortality; rather, it is named for the deathless beings who dwell there. After the Changing of the World, Aman was removed from the circles of the earth, reachable only by Elven ships sailing the hidden <strong>Straight Road</strong>.</p>
+          </div>
+          <div class="bg-obsidian/45 rounded-xl p-3.5 border border-gold/10">
+            <h4 class="font-display text-sm text-gold mb-1">The Final Voyage (T.A. 3021)</h4>
+            <p class="text-sm text-stone-300">From the Grey Havens (Mithlond), the Bearers of the Three Rings—<strong>Elrond, Galadriel, and Gandalf</strong>—departed for Tol Eressëa alongside the Ring-bearers <strong>Bilbo and Frodo Baggins</strong>, closing the Third Age.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 6. RINGS OF POWER & FREE PEOPLES ==================== -->
+  <section id="rings-peoples" class="py-16 border-t border-gold/20 bg-forestDark/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="font-ui text-xs uppercase tracking-[0.25em] text-goldMuted">Forged in the Second Age &bull; Children of Ilúvatar</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-parchment mt-1">Rings of Power &amp; Free Peoples</h2>
+        <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <!-- Two-Tab Switcher -->
+      <div class="flex justify-center gap-3 mb-8 font-ui text-xs uppercase tracking-widest">
+        <button data-rp="rings" class="rp-tab px-5 py-2.5 rounded-full border border-gold/40 transition-all">The Rings of Power</button>
+        <button data-rp="peoples" class="rp-tab px-5 py-2.5 rounded-full border border-gold/40 transition-all">Peoples of Middle-earth</button>
+      </div>
+
+      <div id="rp-content" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. USER PAGE (KEEPER'S SANCTUM MODAL) ==================== -->
+  <div id="user-page-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="ornate-border bg-cardDark rounded-2xl w-full max-w-3xl my-8 overflow-hidden shadow-2xl">
+      <!-- User Page Header -->
+      <div class="px-6 py-5 bg-obsidian/70 border-b border-gold/25 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div id="user-avatar-badge" class="w-12 h-12 rounded-full bg-gold/20 border border-gold text-gold font-display font-bold text-xl flex items-center justify-center">
+            A
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="user-page-name" class="font-display text-2xl text-parchment leading-none">Traveler</h3>
+              <span id="user-page-realm-badge" class="font-ui text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">Gondor</span>
+            </div>
+            <p id="user-page-title-sub" class="font-ui text-xs text-stone-400 mt-1">Chronicle Keeper</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="api-mode-badge" class="hidden sm:inline-block font-ui text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300">
+            FastAPI
+          </span>
+          <button id="close-user-page-btn" aria-label="Close User Page" class="p-2 rounded-lg border border-gold/30 text-stone-300 hover:text-gold hover:bg-gold/10">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- User Page Body -->
+      <div class="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+        <!-- Status Message -->
+        <div id="user-page-status" class="hidden font-ui text-xs px-4 py-2.5 rounded-xl border"></div>
+
+        <!-- Profile Settings Form -->
+        <form id="profile-form" class="bg-obsidian/45 border border-gold/15 rounded-xl p-5 space-y-4">
+          <h4 class="font-display text-lg text-gold">Keeper Profile &amp; Allegiance</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-ui text-xs">
+            <div>
+              <label for="profile-realm" class="block text-goldMuted uppercase tracking-wider mb-1.5">Sworn Realm</label>
+              <select id="profile-realm" class="w-full bg-forestDark border border-gold/30 rounded-lg px-3 py-2 text-stone-200 focus:outline-none focus:border-gold">
+                <option value="Gondor">Gondor (White City)</option>
+                <option value="Arnor">Arnor (Rangers of the North)</option>
+                <option value="Rivendell">Rivendell (Imladris)</option>
+                <option value="Lothlórien">Lothlórien (Golden Wood)</option>
+                <option value="Rohan">Rohan (Riddermark)</option>
+                <option value="The Shire">The Shire (Eriador)</option>
+                <option value="Erebor">Erebor (Lonely Mountain)</option>
+                <option value="Valinor">Valinor (Undying Lands)</option>
+              </select>
+            </div>
+            <div>
+              <label for="profile-title" class="block text-goldMuted uppercase tracking-wider mb-1.5">Title</label>
+              <input id="profile-title" type="text" maxlength="40" placeholder="e.g. Lore-master of Minas Tirith"
+                class="w-full bg-forestDark border border-gold/30 rounded-lg px-3 py-2 text-stone-200 focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+          <div class="font-ui text-xs">
+            <label for="profile-bio" class="block text-goldMuted uppercase tracking-wider mb-1.5">Chronicle Notes / Bio</label>
+            <textarea id="profile-bio" rows="2" maxlength="240" placeholder="Write your journey across Middle-earth..."
+              class="w-full bg-forestDark border border-gold/30 rounded-lg px-3 py-2 text-stone-200 focus:outline-none focus:border-gold"></textarea>
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <span id="user-joined-label" class="font-ui text-[11px] text-stone-400"></span>
+            <button type="submit" class="font-ui text-xs uppercase tracking-wider px-5 py-2 rounded-lg bg-gold text-obsidian font-semibold hover:bg-amber-300 transition-colors">
+              Save Profile
+            </button>
+          </div>
+        </form>
+
+        <!-- Saved Bookmarks -->
+        <div class="bg-obsidian/45 border border-gold/15 rounded-xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-display text-lg text-gold">Saved Map Landmarks</h4>
+            <span id="bookmark-count" class="font-ui text-xs text-stone-400">0 saved</span>
+          </div>
+          <div id="user-bookmarks-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- User Page Footer -->
+      <div class="px-6 py-4 bg-obsidian/70 border-t border-gold/20 flex items-center justify-between gap-3 font-ui text-xs">
+        <button id="logout-btn" class="px-4 py-2 rounded-lg border border-red-400/40 text-red-300 hover:bg-red-500/15 transition-colors">
+          Log Out
+        </button>
+        <button id="done-user-page-btn" class="px-4 py-2 rounded-lg border border-gold/40 text-gold hover:bg-gold/10 transition-colors">
+          Return to Chronicles
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. LOGIN / REGISTER MODAL ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="ornate-border bg-cardDark rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 bg-obsidian/70 border-b border-gold/25 flex items-center justify-between">
+        <div>
+          <span class="font-ui text-[10px] uppercase tracking-[0.25em] text-goldMuted">Gate of the Chronicles</span>
+          <h3 id="auth-modal-title" class="font-display text-2xl text-parchment">Sign In</h3>
+        </div>
+        <button id="close-auth-btn" aria-label="Close Auth Modal" class="p-2 rounded-lg border border-gold/30 text-stone-300 hover:text-gold hover:bg-gold/10">
+          &times;
+        </button>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 border-b border-gold/20 font-ui text-xs uppercase tracking-widest">
+        <button id="tab-login" class="py-3 bg-gold/15 text-gold font-semibold border-b-2 border-gold">Log In</button>
+        <button id="tab-register" class="py-3 text-stone-400 hover:text-parchment">Create Account</button>
+      </div>
+
+      <form id="auth-form" class="p-6 space-y-4 font-ui text-xs">
+        <div id="auth-error" class="hidden px-3.5 py-2.5 rounded-lg bg-red-500/15 border border-red-400/40 text-red-200"></div>
+
+        <div>
+          <label for="auth-username" class="block text-goldMuted uppercase tracking-wider mb-1.5">Username</label>
+          <input id="auth-username" type="text" required minlength="3" maxlength="30" placeholder="e.g. Aragorn"
+            class="w-full bg-forestDark border border-gold/30 rounded-lg px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label for="auth-password" class="block text-goldMuted uppercase tracking-wider mb-1.5">Password</label>
+          <input id="auth-password" type="password" required minlength="4" placeholder="Enter your secret word"
+            class="w-full bg-forestDark border border-gold/30 rounded-lg px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-gold" />
+        </div>
+
+        <div id="register-realm-wrap" class="hidden">
+          <label for="auth-realm" class="block text-goldMuted uppercase tracking-wider mb-1.5">Choose Your Realm</label>
+          <select id="auth-realm" class="w-full bg-forestDark border border-gold/30 rounded-lg px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-gold">
+            <option value="Gondor">Gondor (White City)</option>
+            <option value="Arnor">Arnor (Rangers of the North)</option>
+            <option value="Rivendell">Rivendell (Imladris)</option>
+            <option value="Lothlórien">Lothlórien (Golden Wood)</option>
+            <option value="Rohan">Rohan (Riddermark)</option>
+            <option value="The Shire">The Shire (Eriador)</option>
+            <option value="Erebor">Erebor (Lonely Mountain)</option>
+            <option value="Valinor">Valinor (Undying Lands)</option>
+          </select>
+        </div>
+
+        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gold text-obsidian font-semibold uppercase tracking-widest hover:bg-amber-300 transition-colors shadow-lg shadow-gold/15">
+          Enter Middle-earth
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gold/20 bg-obsidian py-10 text-center">
+    <div class="max-w-5xl mx-auto px-4">
+      <p class="font-display text-gold tracking-widest text-sm mb-2">CHRONICLES OF ARDA</p>
+      <p class="text-stone-400 text-sm max-w-xl mx-auto">
+        "All that is gold does not glitter, not all those who wander are lost." — Inspired by the legendarium of J.R.R. Tolkien.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA REPOSITORIES
+    // =========================================================================
+
+    const AGES_DATA = [
+      {
+        id: 'trees',
+        short: 'Years of the Trees',
+        era: 'Before the Sun & Moon',
+        title: 'The Years of the Trees',
+        summary: 'Valinor is illuminated by the Two Trees, Telperion and Laurelin. The Elves awaken at Cuiviénen under the stars of Varda, and the Great Journey westward begins.',
+        milestones: [
+          'Awakening of the Elves at Cuiviénen in the East of Middle-earth.',
+          'Fëanor crafts the three Silmarils, capturing the light of the Two Trees.',
+          'Morgoth and Ungoliant destroy the Two Trees and steal the Silmarils.',
+          'The Flight of the Noldor back to Middle-earth and the first Kinslaying.'
+        ]
+      },
+      {
+        id: 'first',
+        short: 'First Age',
+        era: 'F.A. 1 – 590',
+        title: 'The First Age of the Sun',
+        summary: 'The Sun and Moon rise for the first time, and Men awaken in Hildórien. The Noldor wage the long Wars of Beleriand against Morgoth until the Host of Valinor intervenes.',
+        milestones: [
+          'Founding of the great Elven realms of Gondolin, Nargothrond, and Doriath.',
+          'Beren and Lúthien recover a Silmaril from Morgoth’s Iron Crown.',
+          'Eärendil sails to Valinor with a Silmaril to plead for aid.',
+          'The War of Wrath overthrows Morgoth; Beleriand sinks beneath the sea.'
+        ]
+      },
+      {
+        id: 'second',
+        short: 'Second Age',
+        era: 'S.A. 1 – 3441',
+        title: 'The Second Age (Rise & Fall of Númenor)',
+        summary: 'The island of Númenor rises for the Edain, while Sauron returns in Middle-earth to forge the Rings of Power. The Age ends in the Downfall of Númenor and the Last Alliance.',
+        milestones: [
+          'S.A. 32: Elros Tar-Minyatur becomes the first King of Númenor.',
+          'S.A. 1500–1600: Forging of the Rings of Power and the One Ring in Mount Doom.',
+          'S.A. 3319: Akallabêth — Downfall of Númenor; Elendil founds Arnor and Gondor.',
+          'S.A. 3441: War of the Last Alliance; Isildur cuts the One Ring from Sauron’s hand.'
+        ]
+      },
+      {
+        id: 'third',
+        short: 'Third Age',
+        era: 'T.A. 1 – 3021',
+        title: 'The Third Age (The War of the Ring)',
+        summary: 'The slow fading of the Elves and the long vigilance of Gondor and the Rangers. The Five Wizards arrive from the West, culminating in the Quest of Mount Doom.',
+        milestones: [
+          'T.A. ~1000: Arrival of the Five Istari at the Grey Havens.',
+          'T.A. 1974: Fall of Arthedain to the Witch-king of Angmar.',
+          'T.A. 2941: Quest of Erebor; Bilbo Baggins finds the One Ring.',
+          'T.A. 3019: Destruction of the One Ring, fall of Sauron, and coronation of Aragorn Elessar.'
+        ]
+      },
+      {
+        id: 'fourth',
+        short: 'Fourth Age',
+        era: 'F.A. 1 onwards',
+        title: 'The Fourth Age (Dominion of Men)',
+        summary: 'With the departure of the Ring-bearers to the Undying Lands, the Dominion of Men begins under the Reunited Kingdom of Gondor and Arnor.',
+        milestones: [
+          'King Elessar (Aragorn) and Queen Arwen rule the Reunited Kingdom in peace.',
+          'The Shire is declared a Free Land under the protection of the Northern Sceptre.',
+          'Gimli leads Dwarves to the Glittering Caves; Legolas brings Elves to Ithilien.',
+          'The remaining Elves gradually sail west, leaving Middle-earth to Men.'
+        ]
+      }
+    ];
+
+    const MAP_LOCATIONS = [
+      {
+        id: 'shire',
+        name: 'The Shire',
+        x: 472, y: 248,
+        region: 'Eriador',
+        realm: 'Former Arnor (Free Land)',
+        era: 'Founded T.A. 1601',
+        color: '#4ea854',
+        desc: 'A peaceful, fertile land of rolling hills and hobbit-holes settled by the Hobbits. Protected unseen by the Rangers of the North, it became the unlikely starting point of the Quest of the Ring.',
+        figures: ['Bilbo Baggins', 'Frodo Baggins', 'Samwise Gamgee'],
+        note: '“In a hole in the ground there lived a hobbit.”',
+        jumpTo: '#rings-peoples'
+      },
+      {
+        id: 'havens',
+        name: 'Grey Havens (Mithlond)',
+        x: 398, y: 258,
+        region: 'Lindon (Gulf of Lune)',
+        realm: 'Elven Haven of Círdan',
+        era: 'Founded S.A. 1',
+        color: '#6ec4db',
+        desc: 'The great Elven port built by Círdan the Shipwright. Here the Five Istari first landed in Middle-earth, and from its white quays the last ships depart along the Straight Road to Valinor.',
+        figures: ['Círdan the Shipwright', 'Gandalf', 'Frodo Baggins'],
+        note: 'The Last Ship sailed from Mithlond at the close of the Third Age.',
+        jumpTo: '#numenor-aman'
+      },
+      {
+        id: 'bree',
+        name: 'Bree',
+        x: 524, y: 246,
+        region: 'Eriador (Crossroads)',
+        realm: 'Bree-land',
+        era: 'Second & Third Ages',
+        color: '#d97706',
+        desc: 'An ancient village at the meeting of the Great East Road and the Greenway where Men and Hobbits lived side by side. At the Prancing Pony, Frodo first met Strider (Aragorn).',
+        figures: ['Barliman Butterbur', 'Aragorn (Strider)', 'Frodo Baggins'],
+        note: 'The only place in Middle-earth where Big Folk and Little Folk dwelt together.',
+        jumpTo: '#realms'
+      },
+      {
+        id: 'weathertop',
+        name: 'Weathertop (Amon Sûl)',
+        x: 562, y: 238,
+        region: 'Weather Hills',
+        realm: 'Ruined Watchtower of Arnor',
+        era: 'Built S.A. 3320',
+        color: '#b45309',
+        desc: 'Once the chief watchtower of Arnor housing its greatest Palantír. Destroyed in the wars with Angmar, its ruined crown later saw the Ringwraiths’ ambush of Frodo Baggins.',
+        figures: ['Elendil', 'Witch-king of Angmar', 'Aragorn'],
+        note: 'From its summit Elendil watched for the coming of Gil-galad in the Last Alliance.',
+        jumpTo: '#realms'
+      },
+      {
+        id: 'arnor',
+        name: 'Annúminas (Arnor)',
+        x: 495, y: 185,
+        region: 'Eriador (Lake Evendim)',
+        realm: 'Kingdom of Arnor',
+        era: 'Founded S.A. 3320',
+        color: '#d4af37',
+        desc: 'The first capital of the North Kingdom of Arnor, built beside Lake Nenuial by Elendil. Abandoned after Arnor’s fall to Angmar, it was restored in the Fourth Age by King Elessar.',
+        figures: ['Elendil', 'Arvedui', 'Aragorn Elessar'],
+        note: 'Its name means “Tower of the West” in Sindarin.',
+        jumpTo: '#realms'
+      },
+      {
+        id: 'rivendell',
+        name: 'Rivendell (Imladris)',
+        x: 610, y: 222,
+        region: 'Eastern Eriador',
+        realm: 'House of Elrond',
+        era: 'Founded S.A. 1697',
+        color: '#7dd3a8',
+        desc: 'The Last Homely House East of the Sea, hidden in a steep valley by the River Bruinen. Here the shards of Narsil were kept and the Council of Elrond formed the Fellowship of the Ring.',
+        figures: ['Elrond Half-elven', 'Arwen Undómiel', 'Glorfindel'],
+        note: 'Protected by Elrond’s Ring Vilya, the mightiest of the Three.',
+        jumpTo: '#rings-peoples'
+      },
+      {
+        id: 'moria',
+        name: 'Khazad-dûm (Moria)',
+        x: 642, y: 318,
+        region: 'Misty Mountains',
+        realm: 'Ancient Dwarf-kingdom',
+        era: 'First Age – T.A. 1981',
+        color: '#a1a1aa',
+        desc: 'The greatest subterranean mansion of the Dwarves, famed for mithril. Delving too greedily and too deep, the Dwarves awoke Durin’s Bane—a Balrog of Morgoth—forcing them to abandon the halls.',
+        figures: ['Durin the Deathless', 'Balin', 'Gandalf the Grey'],
+        note: '“Speak, friend, and enter.” — Inscription on the Doors of Durin.',
+        jumpTo: '#istari'
+      },
+      {
+        id: 'lothlorien',
+        name: 'Lothlórien',
+        x: 690, y: 340,
+        region: 'Vales of Anduin',
+        realm: 'Golden Wood of Galadriel',
+        era: 'Second & Third Ages',
+        color: '#facc15',
+        desc: 'The fairest realm of the Elves remaining in Middle-earth, preserved from decay by Galadriel’s Ring Nenya. Its towering mallorn trees glow with golden leaves around Caras Galadhon.',
+        figures: ['Lady Galadriel', 'Lord Celeborn', 'Haldir'],
+        note: 'Known as the Dreamflower, where time seemed to stand still.',
+        jumpTo: '#rings-peoples'
+      },
+      {
+        id: 'fangorn',
+        name: 'Fangorn Forest',
+        x: 660, y: 408,
+        region: 'Southern Misty Mountains',
+        realm: 'Home of the Ents',
+        era: 'Elder Days',
+        color: '#4d7c0f',
+        desc: 'A primeval remnant of the vast forests that once covered Eriador. Guarded by Treebeard and the Shepherds of the Trees, whose wrath marched upon Isengard during the War of the Ring.',
+        figures: ['Treebeard (Fangorn)', 'Quickbeam', 'Merry & Pippin'],
+        note: 'Oldest living forest in Middle-earth, awakened by the Elves in the First Age.',
+        jumpTo: '#istari'
+      },
+      {
+        id: 'isengard',
+        name: 'Isengard (Orthanc)',
+        x: 618, y: 422,
+        region: 'Gap of Rohan',
+        realm: 'Fortress of Saruman',
+        era: 'Built by Gondor (Second Age)',
+        color: '#e5e7eb',
+        desc: 'A ringed fortress enclosing the impenetrable black tower of Orthanc, built by the Númenóreans. Entrusted to Saruman the White, it was turned into a forge of war before the Ents flooded its ring.',
+        figures: ['Saruman the White', 'Treebeard', 'Gríma Wormtongue'],
+        note: 'Housed one of the seven Palantíri, through which Saruman was ensnared.',
+        jumpTo: '#istari'
+      },
+      {
+        id: 'helmsdeep',
+        name: "Helm's Deep (Hornburg)",
+        x: 642, y: 486,
+        region: 'White Mountains',
+        realm: 'Fortress of Rohan',
+        era: 'Second & Third Ages',
+        color: '#94a3b8',
+        desc: 'A mighty gorge and fortress backed by the Glittering Caves of Aglarond. Here King Théoden and the Rohirrim withstood Saruman’s ten-thousand-strong Uruk-hai army until dawn.',
+        figures: ['King Théoden', 'Aragorn', 'Gimli & Legolas'],
+        note: 'Named after King Helm Hammerhand, who defended it through the Long Winter.',
+        jumpTo: '#realms'
+      },
+      {
+        id: 'edoras',
+        name: 'Edoras (Rohan)',
+        x: 684, y: 492,
+        region: 'Calenardhon (Rohan)',
+        realm: 'Kingdom of Rohan',
+        era: 'Founded T.A. 2569',
+        color: '#84cc16',
+        desc: 'Capital of the Horse-lords of Rohan, crowned by Meduseld, the Golden Hall. Situated at the feet of the White Mountains, it stood as Gondor’s stalwart ally in the War of the Ring.',
+        figures: ['King Théoden', 'Éomer', 'Éowyn'],
+        note: 'Meduseld’s thatched roof shone like gold from afar across the plains.',
+        jumpTo: '#realms'
+      },
+      {
+        id: 'minastirith',
+        name: 'Minas Tirith',
+        x: 758, y: 536,
+        region: 'Anórien',
+        realm: 'Kingdom of Gondor',
+        era: 'Founded S.A. 3320',
+        color: '#f8fafc',
+        desc: 'Originally Minas Anor (Tower of the Sun), this seven-tiered White City carved into Mount Mindolluin became the capital of Gondor, housing the White Tree and the Citadel of the Stewards and Kings.',
+        figures: ['Denethor II', 'Faramir', 'Aragorn Elessar'],
+        note: 'Its Great Gate was forged anew in mithril and steel by Gimli and the Dwarves.',
+        jumpTo: '#realms'
+      },
+      {
+        id: 'osgiliath',
+        name: 'Osgiliath',
+        x: 786, y: 540,
+        region: 'River Anduin',
+        realm: 'Former Capital of Gondor',
+        era: 'Founded S.A. 3320',
+        color: '#cbd5e1',
+        desc: 'The Citadel of the Stars, built astride the Great River Anduin between Minas Anor and Minas Ithil. Once the grand capital of Gondor, it fell into ruin through civil war, plague, and Orc raids.',
+        figures: ['Isildur', 'Anárion', 'Boromir'],
+        note: 'Its Dome of Stars once held the Master-stone of Gondor’s Palantíri.',
+        jumpTo: '#realms'
+      },
+      {
+        id: 'mountdoom',
+        name: 'Mount Doom & Barad-dûr',
+        x: 896, y: 535,
+        region: 'Plateau of Gorgoroth',
+        realm: 'Land of Mordor',
+        era: 'Forged in Second Age',
+        color: '#ef4444',
+        desc: 'Orodruin, the fiery volcano where Sauron forged the One Ring in Sammath Naur—guarded nearby by the Dark Tower of Barad-dûr. Only in its fires could the Ruling Ring be unmade.',
+        figures: ['Sauron', 'Frodo Baggins', 'Gollum'],
+        note: 'Barad-dûr’s foundations were bound with the power of the One Ring.',
+        jumpTo: '#rings-peoples'
+      },
+      {
+        id: 'dolguldur',
+        name: 'Dol Guldur',
+        x: 814, y: 332,
+        region: 'Southern Mirkwood',
+        realm: 'Hill of Sorcery',
+        era: 'T.A. 1050 – 3019',
+        color: '#7c3aed',
+        desc: 'A dark fortress on Amon Lanc where Sauron secretly returned as the Necromancer, darkening Greenwood into Mirkwood until the White Council drove him out and Galadriel later cast down its walls.',
+        figures: ['Sauron (Necromancer)', 'Gandalf', 'Lady Galadriel'],
+        note: 'Here Gandalf discovered that the Necromancer was indeed Sauron.',
+        jumpTo: '#istari'
+      },
+      {
+        id: 'erebor',
+        name: 'Erebor (Lonely Mountain)',
+        x: 895, y: 170,
+        region: 'Rhovanion',
+        realm: 'Kingdom Under the Mountain',
+        era: 'Founded T.A. 1999',
+        color: '#d97706',
+        desc: 'A solitary peak rising east of Mirkwood, home to the richest Dwarf-kingdom of the Third Age. Seized by the dragon Smaug and reclaimed by Thorin’s company, it shielded the North during the War of the Ring.',
+        figures: ['Thorin Oakenshield', 'Dáin Ironfoot', 'Smaug'],
+        note: 'Home of the Arkenstone, the Heart of the Mountain.',
+        jumpTo: '#rings-peoples'
+      },
+      {
+        id: 'laketown',
+        name: 'Lake-town (Esgaroth)',
+        x: 912, y: 204,
+        region: 'Long Lake (River Celduin)',
+        realm: 'Free Town of Men',
+        era: 'Third Age',
+        color: '#38bdf8',
+        desc: 'A bustling wooden trading town built on stilts upon the Long Lake, linking Erebor and the Woodland Realm with the South. Burned by Smaug before Bard the Bowman slew the dragon.',
+        figures: ['Bard the Bowman', 'Bilbo Baggins', 'Master of Lake-town'],
+        note: 'Rebuilt further north on the lake after the Battle of Five Armies.',
+        jumpTo: '#ages'
+      },
+      {
+        id: 'numenor',
+        name: 'Númenor (Sunken Isle)',
+        x: 185, y: 505,
+        region: 'Belegaer (Great Sea)',
+        realm: 'Westernesse (Destroyed)',
+        era: 'S.A. 32 – 3319',
+        color: '#c5a059',
+        desc: 'The star-shaped island kingdom of the Dúnedain, raised by the Valar. At its height it rivaled the splendor of the Elves, until Sauron’s corruption brought about the Akallabêth and its submersion.',
+        figures: ['Elros Tar-Minyatur', 'Ar-Pharazôn', 'Elendil'],
+        note: 'Its highest peak, Meneltarma, is said by mariners to remain above the waves.',
+        jumpTo: '#numenor-aman'
+      },
+      {
+        id: 'valinor',
+        name: 'Valinor (Undying Lands)',
+        x: 52, y: 270,
+        region: 'Aman (Beyond the Circles)',
+        realm: 'Realm of the Valar',
+        era: 'Since the Beginning of Arda',
+        color: '#fef08a',
+        desc: 'The Blessed Realm of the Valar, Maiar, and Elves across the Sundering Seas. Removed from the physical world after the Downfall of Númenor, reachable only by the Straight Road.',
+        figures: ['Manwë & Varda', 'Olórin (Gandalf)', 'Elves of Aman'],
+        note: 'Guarded by the Pelóri mountains and the island of Tol Eressëa.',
+        jumpTo: '#numenor-aman'
+      }
+    ];
+
+    const WIZARDS_DATA = [
+      {
+        id: 'gandalf',
+        name: 'Gandalf',
+        title: 'The Grey / The White',
+        quenya: 'Olórin',
+        patron: 'Manwë, Varda & Nienna',
+        role: 'Counselor, Kindler of Hope & Leader of the Free Peoples',
+        artifact: 'Narya (Ring of Fire) & Glamdring',
+        colorName: 'Grey → White',
+        badgeClass: 'bg-stone-300 text-obsidian',
+        accent: '#e2e8f0',
+        dwelling: 'Wanderer (No fixed abode)',
+        fate: 'Returned to Valinor (T.A. 3021)',
+        summary: 'Wisest of the Maiar, Olórin learned pity and patience from Nienna. Reluctant at first to face Sauron, he was entrusted with Narya, the Ring of Fire, by Círdan upon arriving in Middle-earth.',
+        details: 'Gandalf alone remained wholly true to the mission of the Istari. Rather than seeking dominion, he kindled hope in the hearts of Elves, Men, Dwarves, and Hobbits alike. After falling in battle against the Balrog of Moria, he was sent back by Eru Ilúvatar as Gandalf the White to lead the Free Peoples to victory.'
+      },
+      {
+        id: 'saruman',
+        name: 'Saruman',
+        title: 'The White (later Of Many Colours)',
+        quenya: 'Curumo',
+        patron: 'Aulë (The Smith)',
+        role: 'Head of the Istari & Chief of the White Council',
+        artifact: 'Orthanc-stone (Palantír) & Ring of his own making',
+        colorName: 'White',
+        badgeClass: 'bg-amber-100 text-obsidian',
+        accent: '#fef3c7',
+        dwelling: 'Orthanc in Isengard',
+        fate: 'Slain in the Shire; spirit rejected by the West',
+        summary: 'Chosen as the head of the Order of the Istari and leader of the White Council, Saruman possessed unmatched lore of Ring-craft and a voice of irresistible persuasion.',
+        details: 'Pride and deep study of Sauron’s devices led to his corruption. Using the Orthanc-stone (Palantír), he was ensnared by Sauron and sought the One Ring for himself, breeding Uruk-hai to conquer Rohan. Defeated by the Ents and cast from the Order by Gandalf, he met his end during the Scouring of the Shire.'
+      },
+      {
+        id: 'radagast',
+        name: 'Radagast',
+        title: 'The Brown',
+        quenya: 'Aiwendil',
+        patron: 'Yavanna (Giver of Fruits)',
+        role: 'Steward of Beasts, Birds & Growing Things',
+        artifact: 'Staff of Rhosgobel & Lore of Shapes and Hues',
+        colorName: 'Brown',
+        badgeClass: 'bg-amber-800 text-amber-100',
+        accent: '#b45309',
+        dwelling: 'Rhosgobel (Western Mirkwood)',
+        fate: 'Unknown (Likely remained in Middle-earth)',
+        summary: 'A master of shapes and hues, Aiwendil was chosen by Yavanna to care for the birds, beasts, and growing things of Middle-earth, accompanying Curumo at her request.',
+        details: 'Dwelling at Rhosgobel near the eaves of Mirkwood, Radagast grew deeply enamored of wild creatures and drifted from the wider political struggle against Sauron. Yet he still aided Gandalf indirectly by sending Gwaihir the Windlord to Orthanc, enabling Gandalf’s escape.'
+      },
+      {
+        id: 'alatar',
+        name: 'Alatar',
+        title: 'Blue Wizard (Ithryn Luin)',
+        quenya: 'Morinehtar (Darkness-slayer)',
+        patron: 'Oromë (The Huntsman)',
+        role: 'Emissary to the Far East (Rhûn)',
+        artifact: 'Unknown (Staff of the Ithryn Luin)',
+        colorName: 'Sea-Blue',
+        badgeClass: 'bg-sky-700 text-sky-100',
+        accent: '#0284c7',
+        dwelling: 'The Far East & South (Rhûn)',
+        fate: 'Unknown; shrouded in legend',
+        summary: 'Chosen directly by Oromë, who knew the eastern lands of Middle-earth best, Alatar journeyed far into the East alongside his friend Pallando and never returned to the Westlands.',
+        details: 'Tolkien left two fascinating accounts of the Blue Wizards: in earlier letters he feared they failed and founded secret magic cults; in his final writings, he named them Morinehtar and Rómestámo, crediting them with weakening Sauron’s eastern forces so the West was not overwhelmed.'
+      },
+      {
+        id: 'pallando',
+        name: 'Pallando',
+        title: 'Blue Wizard (Ithryn Luin)',
+        quenya: 'Rómestámo (East-helper)',
+        patron: 'Oromë (with Alatar)',
+        role: 'Emissary to the East & South (Harad / Rhûn)',
+        artifact: 'Unknown (Staff of the Ithryn Luin)',
+        colorName: 'Sea-Blue',
+        badgeClass: 'bg-blue-800 text-blue-100',
+        accent: '#2563eb',
+        dwelling: 'The Far East & South',
+        fate: 'Unknown; shrouded in legend',
+        summary: 'Companion of Alatar, Pallando traveled into the lands of Rhûn and Harad where Sauron’s influence was strongest, tasked with fomenting rebellion among the Easterlings.',
+        details: 'Though their names faded from the histories of Gondor and the Shire, later lore suggests Pallando and Alatar arrived even earlier—in the Second Age—working in secret behind enemy lines to ensure that the armies marching from the East in the War of the Ring were far smaller than Sauron intended.'
+      }
+    ];
+
+    const REALMS_DATA = {
+      arnor: {
+        name: 'Arnor',
+        subtitle: 'The North Kingdom • Founded by Elendil (S.A. 3320)',
+        capital: 'Annúminas (later Fornost Erain)',
+        highlights: [
+          { title: 'The Three Kingdoms (T.A. 861)', text: 'Following King Eärendur’s death, Arnor fractured into three rival realms: Arthedain (holding the line of Isildur), Cardolan, and Rhudaur.' },
+          { title: 'Wars with the Witch-king of Angmar', text: 'The Lord of the Nazgûl established Angmar in the far north and destroyed the three realms one by one, culminating in the fall of Fornost in T.A. 1974.' },
+          { title: 'The Rangers of the North', text: 'Though the kingdom fell, the Line of Isildur endured unbroken through the Chieftains of the Dúnedain—secretly guarding Eriador until Aragorn reclaimed the throne.' }
+        ]
+      },
+      gondor: {
+        name: 'Gondor',
+        subtitle: 'The South Kingdom • Founded by Isildur & Anárion (S.A. 3320)',
+        capital: 'Osgiliath (later Minas Tirith)',
+        highlights: [
+          { title: 'Twin Towers & The Line of Kings', text: 'Guarded by Minas Anor (Minas Tirith) and Minas Ithil (later captured as Minas Morgul), Gondor reached immense power before the last king, Eärnur, vanished in T.A. 2050.' },
+          { title: 'The Ruling Stewards of Gondor', text: 'For nearly a thousand years, twenty-six Ruling Stewards of the House of Húrin governed Gondor in the King’s stead, holding the line of the Anduin against Mordor.' },
+          { title: 'The Return of the King', text: 'After the War of the Ring, Aragorn II Elessar was crowned King of the Reunited Kingdom of Gondor and Arnor, renewing the White Tree and ushering in the Fourth Age.' }
+        ]
+      }
+    };
+
+    const RELICS_DATA = [
+      {
+        name: 'The Seven Palantíri',
+        origin: 'Crafted by Fëanor in Aman',
+        desc: 'Seeing-stones saved from Númenor—three placed in Arnor and four in Gondor—allowing instant communication across vast leagues.',
+        icon: `<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor" opacity="0.8"/>`
+      },
+      {
+        name: 'The White Tree',
+        origin: 'Sapling of Nimloth',
+        desc: 'Living emblem of Gondor descended from Telperion of Valinor. Withered during the Stewards’ rule until Aragorn found a living sapling on Mount Mindolluin.',
+        icon: `<path d="M12 20V8M12 13L7 9M12 11L17 7M12 8L9 4M12 8L15 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`
+      },
+      {
+        name: 'Crown of Gondor',
+        origin: 'Winged Helm of the Kings',
+        desc: 'Tall white helm of mithril and silver shaped like the wings of a sea-bird, set with seven gems of adamant and worn by the Kings of Gondor.',
+        icon: `<path d="M4 17l2-9 6 4 6-4 2 9H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`
+      },
+      {
+        name: 'Sceptre of Annúminas',
+        origin: 'Heirloom of the Lords of Andúnië',
+        desc: 'A silver rod and the oldest artifact of Men in Middle-earth, serving as the chief symbol of royalty in Arnor and later the Reunited Kingdom.',
+        icon: `<path d="M5 19L19 5M15 5h4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+      },
+      {
+        name: 'Narsil / Andúril',
+        origin: 'Forged by Telchar of Nogrod',
+        desc: 'Elendil’s sword that cut the One Ring from Sauron’s hand. Reforged in Rivendell as Andúril, Flame of the West, for Aragorn.',
+        icon: `<path d="M12 3v14M8 14h8M10 17h4v3h-4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+      }
+    ];
+
+    const RINGS_PEOPLES_DATA = {
+      rings: [
+        {
+          title: 'The Three Elven Rings',
+          tag: 'Narya • Nenya • Vilya',
+          desc: 'Forged by Celebrimbor alone without Sauron’s touch. Made to preserve and heal rather than dominate: Narya (Fire, Gandalf), Nenya (Water, Galadriel), and Vilya (Air, Elrond).'
+        },
+        {
+          title: 'The Seven for Dwarf-lords',
+          tag: 'Halls of Stone',
+          desc: 'Given to the seven Dwarf kindreds. Though Dwarves proved too resilient to become wraiths, the Rings inflamed their greed for gold; four were consumed by dragons and three retaken by Sauron.'
+        },
+        {
+          title: 'The Nine for Mortal Men',
+          tag: 'The Nazgûl (Ringwraiths)',
+          desc: 'Bestowed upon mighty kings, sorcerers, and warriors of Men. Each granted power and extended life until its bearer faded entirely into the unseen world as Sauron’s deadliest servants.'
+        },
+        {
+          title: 'The One Ring',
+          tag: 'Forged in Mount Doom (S.A. 1600)',
+          desc: 'Crafted in secret by Sauron to rule all the other Rings, pouring much of his native malice and power into it. Unmade by Frodo and Gollum in the Cracks of Doom in T.A. 3019.'
+        }
+      ],
+      peoples: [
+        {
+          title: 'Elves (Quendi)',
+          tag: 'Immortal • Firstborn',
+          desc: 'Awakened at Cuiviénen under the stars. Bound to the fate of Arda, gifted in song, lore, and craft. Notable realms include Valinor, Lindon, Rivendell, Lothlórien, and the Woodland Realm.'
+        },
+        {
+          title: 'Dwarves (Khazâd)',
+          tag: '~250 Years • Children of Aulë',
+          desc: 'Shaped in secret by Aulë the Smith and granted true life by Ilúvatar. Master miners, masons, and smiths of mithril, dwelling in Khazad-dûm, Erebor, the Blue Mountains, and the Iron Hills.'
+        },
+        {
+          title: 'Men (Atani)',
+          tag: 'Mortal • Gift of Ilúvatar',
+          desc: 'Awakened at the first rising of the Sun. Short-lived yet unbound by the circles of the world. From the noble Dúnedain of Númenor, Gondor, and Arnor to the Horse-lords of Rohan.'
+        },
+        {
+          title: 'Hobbits (Periannath)',
+          tag: '~100 Years • Halflings',
+          desc: 'Small, nimble-footed folk of obscure origin who prized peace, good tilled earth, and hearty meals. Settled in the Shire and Bree-land, yet proved remarkably resilient against the Ring.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. AGES TIMELINE INTERACTION
+    // =========================================================================
+    const ageTabsEl = document.getElementById('age-tabs');
+    const ageDetailEl = document.getElementById('age-detail-card');
+    let activeAgeId = 'third';
+
+    function renderAges() {
+      ageTabsEl.innerHTML = AGES_DATA.map(age => {
+        const isActive = age.id === activeAgeId;
+        return `
+          <button
+            onclick="selectAge('${age.id}')"
+            class="px-3 py-3 rounded-xl border text-left transition-all ${
+              isActive
+                ? 'bg-gold/20 border-gold text-gold shadow-lg shadow-gold/10'
+                : 'bg-cardDark/70 border-gold/20 text-stone-300 hover:border-gold/50 hover:text-parchment'
+            }"
+          >
+            <span class="block text-[10px] uppercase tracking-wider opacity-75">${age.era}</span>
+            <span class="font-display font-semibold text-xs sm:text-sm block mt-0.5">${age.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      const age = AGES_DATA.find(a => a.id === activeAgeId);
+      ageDetailEl.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-gold/20 pb-4 mb-5">
+          <div>
+            <span class="font-ui text-xs uppercase tracking-widest text-goldMuted">${age.era}</span>
+            <h3 class="font-display text-2xl sm:text-3xl text-parchment mt-1">${age.title}</h3>
+          </div>
+        </div>
+        <p class="text-lg text-stone-300 leading-relaxed mb-6">${age.summary}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${age.milestones.map((m, i) => `
+            <div class="flex items-start gap-3 bg-obsidian/50 border border-gold/15 rounded-xl p-3.5">
+              <span class="font-display text-gold text-sm font-bold mt-0.5">0${i + 1}</span>
+              <p class="text-stone-300 text-base leading-snug">${m}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.selectAge = function (id) {
+      activeAgeId = id;
+      renderAges();
+    };
+
+    // =========================================================================
+    // 3. INTERACTIVE SVG MAP (PINS, ZOOM, PAN, LAYERS)
+    // =========================================================================
+    const layerPins = document.getElementById('layer-pins');
+    const mapLorePanel = document.getElementById('map-lore-panel');
+    const mapCanvas = document.getElementById('map-canvas');
+    const mapViewport = document.getElementById('map-viewport');
+
+    let selectedLocationId = 'minastirith';
+    let mapState = { scale: 1, x: 0, y: 0, isDragging: false, startX: 0, startY: 0 };
+
+    function renderMapPins() {
+      layerPins.innerHTML = MAP_LOCATIONS.map(loc => {
+        const isSelected = loc.id === selectedLocationId;
+        return `
+          <g class="map-pin" data-id="${loc.id}" transform="translate(${loc.x}, ${loc.y})"
+             onclick="selectLocation('${loc.id}')"
+             onmouseenter="showMapTooltip(event, '${loc.id}')"
+             onmousemove="moveMapTooltip(event)"
+             onmouseleave="hideMapTooltip()">
+            <circle class="pin-pulse" r="${isSelected ? 13 : 8.5}" fill="${loc.color}" />
+            <circle class="pin-core" r="${isSelected ? 7.5 : 5.2}" fill="${loc.color}" stroke="#1b140d" stroke-width="1.8" />
+            <text y="-11" text-anchor="middle" font-family="Cinzel, serif" font-size="${isSelected ? 11 : 9}" font-weight="700" fill="#2b2118" stroke="#f4ecd8" stroke-width="2.4" paint-order="stroke">
+              ${loc.name.split(' (')[0]}
+            </text>
+          </g>
+        `;
+      }).join('');
+    }
+
+    const mapTooltip = document.getElementById('map-tooltip');
+    const tooltipName = document.getElementById('tooltip-name');
+    const tooltipRealm = document.getElementById('tooltip-realm');
+
+    window.showMapTooltip = function (e, id) {
+      const loc = MAP_LOCATIONS.find(l => l.id === id);
+      if (!loc) return;
+      tooltipName.textContent = loc.name;
+      tooltipRealm.textContent = `${loc.realm} • ${loc.region}`;
+      mapTooltip.classList.remove('hidden');
+      moveMapTooltip(e);
+    };
+
+    window.moveMapTooltip = function (e) {
+      const rect = mapViewport.getBoundingClientRect();
+      const left = Math.min(rect.width - 190, Math.max(10, e.clientX - rect.left + 14));
+      const top = Math.max(10, e.clientY - rect.top - 48);
+      mapTooltip.style.left = `${left}px`;
+      mapTooltip.style.top = `${top}px`;
+    };
+
+    window.hideMapTooltip = function () {
+      mapTooltip.classList.add('hidden');
+    };
+
+    function renderLocationPanel() {
+      const loc = MAP_LOCATIONS.find(l => l.id === selectedLocationId);
+      if (!loc) return;
+      const isBookmarked = currentUser && Array.isArray(currentUser.bookmarks) && currentUser.bookmarks.includes(loc.id);
+      mapLorePanel.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-ui text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">
+              ${loc.region}
+            </span>
+            <span class="font-ui text-[11px] text-stone-400">${loc.era}</span>
+          </div>
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display text-2xl sm:text-3xl text-parchment mb-1">${loc.name}</h3>
+            <button onclick="toggleLocationBookmark('${loc.id}')" title="${isBookmarked ? 'Remove Bookmark' : 'Save to User Page'}"
+              class="shrink-0 mt-1 px-2.5 py-1.5 rounded-lg border font-ui text-[11px] transition-colors ${
+                isBookmarked
+                  ? 'bg-gold/20 border-gold text-gold'
+                  : 'border-gold/30 text-stone-300 hover:border-gold hover:text-gold'
+              }">
+              ${isBookmarked ? '★ Saved' : '☆ Save'}
+            </button>
+          </div>
+          <p class="font-ui text-xs text-goldMuted uppercase tracking-wider mb-4">${loc.realm}</p>
+          <p class="text-stone-300 text-lg leading-relaxed mb-4">${loc.desc}</p>
+
+          ${loc.note ? `
+            <div class="bg-obsidian/55 border-l-2 border-gold rounded-r-lg px-3.5 py-2.5 mb-5 italic text-parchment/90 text-sm">
+              ${loc.note}
+            </div>
+          ` : ''}
+
+          <div class="border-t border-gold/15 pt-4 mb-6">
+            <h4 class="font-ui text-xs uppercase tracking-widest text-goldMuted mb-2">Key Figures</h4>
+            <div class="flex flex-wrap gap-2">
+              ${loc.figures.map(f => `
+                <span class="font-ui text-xs px-2.5 py-1 rounded-lg bg-obsidian/70 border border-gold/20 text-stone-200">${f}</span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-gold/15">
+          <a href="${loc.jumpTo}" class="font-ui text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg bg-gold text-obsidian font-semibold hover:bg-amber-300 transition-colors">
+            Read Related Lore &rarr;
+          </a>
+          <span class="font-ui text-[11px] text-stone-400">Pin ${MAP_LOCATIONS.indexOf(loc) + 1} / ${MAP_LOCATIONS.length}</span>
+        </div>
+      `;
+    }
+
+    window.selectLocation = function (id) {
+      selectedLocationId = id;
+      renderMapPins();
+      renderLocationPanel();
+    };
+
+    function applyMapTransform() {
+      mapCanvas.setAttribute('transform', `translate(${mapState.x}, ${mapState.y}) scale(${mapState.scale})`);
+    }
+
+    // Zoom buttons
+    document.getElementById('zoom-in').addEventListener('click', () => {
+      mapState.scale = Math.min(2.4, +(mapState.scale + 0.25).toFixed(2));
+      applyMapTransform();
+    });
+    document.getElementById('zoom-out').addEventListener('click', () => {
+      mapState.scale = Math.max(0.85, +(mapState.scale - 0.25).toFixed(2));
+      applyMapTransform();
+    });
+    document.getElementById('zoom-reset').addEventListener('click', () => {
+      mapState = { scale: 1, x: 0, y: 0, isDragging: false, startX: 0, startY: 0 };
+      applyMapTransform();
+    });
+
+    // Mouse Pan
+    mapViewport.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.map-pin')) return;
+      mapState.isDragging = true;
+      mapState.startX = e.clientX - mapState.x;
+      mapState.startY = e.clientY - mapState.y;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!mapState.isDragging) return;
+      mapState.x = Math.max(-550, Math.min(350, e.clientX - mapState.startX));
+      mapState.y = Math.max(-420, Math.min(260, e.clientY - mapState.startY));
+      applyMapTransform();
+    });
+    window.addEventListener('mouseup', () => { mapState.isDragging = false; });
+
+    // Touch Pan
+    mapViewport.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.map-pin') || e.touches.length !== 1) return;
+      mapState.isDragging = true;
+      mapState.startX = e.touches[0].clientX - mapState.x;
+      mapState.startY = e.touches[0].clientY - mapState.y;
+    }, { passive: true });
+    mapViewport.addEventListener('touchmove', (e) => {
+      if (!mapState.isDragging || e.touches.length !== 1) return;
+      mapState.x = Math.max(-550, Math.min(350, e.touches[0].clientX - mapState.startX));
+      mapState.y = Math.max(-420, Math.min(260, e.touches[0].clientY - mapState.startY));
+      applyMapTransform();
+    }, { passive: true });
+    mapViewport.addEventListener('touchend', () => { mapState.isDragging = false; });
+
+    // Layer toggles
+    function setupLayerToggle(btnId, layerId) {
+      const btn = document.getElementById(btnId);
+      const layer = document.getElementById(layerId);
+      let visible = true;
+      btn.addEventListener('click', () => {
+        visible = !visible;
+        layer.style.display = visible ? 'inline' : 'none';
+        btn.classList.toggle('bg-gold/20', visible);
+        btn.classList.toggle('text-gold', visible);
+        btn.classList.toggle('text-stone-400', !visible);
+        btn.classList.toggle('border-gold/50', visible);
+        btn.classList.toggle('border-stone-600', !visible);
+      });
+    }
+    setupLayerToggle('toggle-realms', 'layer-realms');
+    setupLayerToggle('toggle-pins', 'layer-pins');
+    setupLayerToggle('toggle-roads', 'layer-roads');
+    setupLayerToggle('toggle-route', 'layer-route');
+
+    // =========================================================================
+    // 4. THE FIVE WIZARDS (ISTARI)
+    // =========================================================================
+    let activeWizardId = 'gandalf';
+
+    function renderWizards() {
+      const selector = document.getElementById('wizard-selector');
+      selector.innerHTML = WIZARDS_DATA.map(w => {
+        const active = w.id === activeWizardId;
+        return `
+          <button
+            onclick="selectWizard('${w.id}')"
+            class="p-4 rounded-xl border text-left transition-all ${
+              active
+                ? 'bg-gold/20 border-gold shadow-lg shadow-gold/10'
+                : 'bg-cardDark/80 border-gold/20 hover:border-gold/50'
+            }"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-3 h-3 rounded-full" style="background:${w.accent}"></span>
+              <span class="font-ui text-[10px] uppercase tracking-wider text-stone-400">${w.quenya.split(' ')[0]}</span>
+            </div>
+            <h3 class="font-display text-base sm:text-lg text-parchment font-semibold">${w.name}</h3>
+            <p class="font-ui text-[11px] text-goldMuted truncate">${w.title}</p>
+          </button>
+        `;
+      }).join('');
+
+      const w = WIZARDS_DATA.find(x => x.id === activeWizardId);
+      document.getElementById('wizard-detail').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gold/20 pb-5 mb-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-1">
+              <h3 class="font-display text-3xl text-parchment">${w.name}</h3>
+              <span class="font-ui text-xs px-2.5 py-0.5 rounded-full font-medium ${w.badgeClass}">${w.colorName}</span>
+            </div>
+            <p class="font-ui text-xs uppercase tracking-widest text-goldMuted">Maiar Name: ${w.quenya} &bull; Vala Patron: ${w.patron}</p>
+          </div>
+          <div class="font-ui text-xs text-stone-300 bg-obsidian/60 border border-gold/20 rounded-xl px-4 py-2.5 space-y-1">
+            <div><span class="text-goldMuted">Primary Role:</span> ${w.role}</div>
+            <div><span class="text-goldMuted">Ring / Artifact:</span> ${w.artifact}</div>
+            <div><span class="text-goldMuted">Dwelling:</span> ${w.dwelling}</div>
+            <div><span class="text-goldMuted">Ultimate Fate:</span> ${w.fate}</div>
+          </div>
+        </div>
+        <p class="text-xl text-parchment/95 leading-relaxed mb-4">${w.summary}</p>
+        <p class="text-lg text-stone-300 leading-relaxed">${w.details}</p>
+      `;
+
+      document.getElementById('wizard-table-body').innerHTML = WIZARDS_DATA.map(item => `
+        <tr onclick="selectWizard('${item.id}')" class="cursor-pointer hover:bg-gold/10 transition-colors ${item.id === activeWizardId ? 'bg-gold/10' : ''}">
+          <td class="py-3 px-4 font-display font-semibold text-parchment">${item.name}</td>
+          <td class="py-3 px-4">${item.quenya}</td>
+          <td class="py-3 px-4">${item.patron}</td>
+          <td class="py-3 px-4">${item.colorName}</td>
+          <td class="py-3 px-4">${item.dwelling}</td>
+          <td class="py-3 px-4">${item.fate}</td>
+        </tr>
+      `).join('');
+    }
+
+    window.selectWizard = function (id) {
+      activeWizardId = id;
+      renderWizards();
+    };
+
+    // =========================================================================
+    // 5. GONDOR & ARNOR + RELICS
+    // =========================================================================
+    let activeRealmView = 'both';
+
+    function buildRealmCard(r) {
+      return `
+        <div class="ornate-border bg-cardDark/90 rounded-2xl p-6 sm:p-8">
+          <span class="font-ui text-xs uppercase tracking-widest text-goldMuted">${r.subtitle}</span>
+          <h3 class="font-display text-3xl text-parchment mt-1 mb-2">${r.name}</h3>
+          <p class="font-ui text-xs text-stone-400 mb-5">Seat of Power: <span class="text-stone-200">${r.capital}</span></p>
+          <div class="space-y-4">
+            ${r.highlights.map(h => `
+              <div class="bg-obsidian/45 border border-gold/15 rounded-xl p-4">
+                <h4 class="font-display text-base text-gold mb-1">${h.title}</h4>
+                <p class="text-stone-300 text-base leading-relaxed">${h.text}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRealms() {
+      document.querySelectorAll('.realm-tab').forEach(btn => {
+        const active = btn.dataset.realm === activeRealmView;
+        btn.classList.toggle('bg-gold', active);
+        btn.classList.toggle('text-obsidian', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-gold', !active);
+      });
+
+      const container = document.getElementById('realm-content');
+      if (activeRealmView === 'both') {
+        container.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12';
+        container.innerHTML = buildRealmCard(REALMS_DATA.arnor) + buildRealmCard(REALMS_DATA.gondor);
+      } else {
+        container.className = 'grid grid-cols-1 max-w-3xl mx-auto gap-6 mb-12';
+        container.innerHTML = buildRealmCard(REALMS_DATA[activeRealmView]);
+      }
+    }
+
+    document.querySelectorAll('.realm-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRealmView = btn.dataset.realm;
+        renderRealms();
+      });
+    });
+
+    function renderRelics() {
+      document.getElementById('relics-grid').innerHTML = RELICS_DATA.map(rel => `
+        <div class="ornate-border bg-cardDark/85 rounded-xl p-5 hover:border-gold/60 transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center text-gold mb-3">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">${rel.icon}</svg>
+          </div>
+          <h4 class="font-display text-lg text-parchment">${rel.name}</h4>
+          <p class="font-ui text-[11px] uppercase tracking-wider text-goldMuted mb-2">${rel.origin}</p>
+          <p class="text-stone-300 text-sm leading-relaxed">${rel.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5B. RINGS OF POWER & FREE PEOPLES TABS
+    // =========================================================================
+    let activeRpTab = 'rings';
+
+    function renderRingsPeoples() {
+      document.querySelectorAll('.rp-tab').forEach(btn => {
+        const active = btn.dataset.rp === activeRpTab;
+        btn.classList.toggle('bg-gold', active);
+        btn.classList.toggle('text-obsidian', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-gold', !active);
+      });
+
+      document.getElementById('rp-content').innerHTML = RINGS_PEOPLES_DATA[activeRpTab].map(item => `
+        <div class="ornate-border bg-cardDark/90 rounded-2xl p-6 flex flex-col">
+          <span class="font-ui text-[11px] uppercase tracking-wider text-goldMuted mb-1">${item.tag}</span>
+          <h3 class="font-display text-xl text-parchment mb-3">${item.title}</h3>
+          <p class="text-stone-300 text-base leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.rp-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRpTab = btn.dataset.rp;
+        renderRingsPeoples();
+      });
+    });
+
+    // =========================================================================
+    // 6. GLOBAL QUICK SEARCH & MOBILE MENU
+    // =========================================================================
+    const searchInput = document.getElementById('global-search');
+    const searchResults = document.getElementById('search-results');
+
+    const SEARCH_INDEX = [
+      ...MAP_LOCATIONS.map(l => ({ title: l.name, type: 'Map Location', action: () => { selectLocation(l.id); location.hash = '#map-section'; } })),
+      ...WIZARDS_DATA.map(w => ({ title: `${w.name} (${w.quenya})`, type: 'Istari Wizard', action: () => { selectWizard(w.id); location.hash = '#istari'; } })),
+      ...AGES_DATA.map(a => ({ title: a.title, type: 'Age of Arda', action: () => { selectAge(a.id); location.hash = '#ages'; } })),
+      ...RINGS_PEOPLES_DATA.rings.map(r => ({ title: r.title, type: 'Rings of Power', action: () => { activeRpTab = 'rings'; renderRingsPeoples(); location.hash = '#rings-peoples'; } })),
+      ...RINGS_PEOPLES_DATA.peoples.map(p => ({ title: p.title, type: 'Free Peoples', action: () => { activeRpTab = 'peoples'; renderRingsPeoples(); location.hash = '#rings-peoples'; } })),
+      { title: 'Gondor (South Kingdom)', type: 'Realm in Exile', action: () => { activeRealmView = 'gondor'; renderRealms(); location.hash = '#realms'; } },
+      { title: 'Arnor (North Kingdom)', type: 'Realm in Exile', action: () => { activeRealmView = 'arnor'; renderRealms(); location.hash = '#realms'; } },
+      { title: 'Númenor (Westernesse)', type: 'Sunken Isle', action: () => { location.hash = '#numenor-aman'; } },
+      { title: 'The Undying Lands (Valinor)', type: 'Aman', action: () => { location.hash = '#numenor-aman'; } }
+    ];
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        searchResults.classList.add('hidden');
+        return;
+      }
+      const matches = SEARCH_INDEX.filter(item => item.title.toLowerCase().includes(q) || item.type.toLowerCase().includes(q)).slice(0, 8);
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<div class="p-4 font-ui text-xs text-stone-400">No chronicles found for "${q}".</div>`;
+      } else {
+        searchResults.innerHTML = matches.map((m, idx) => `
+          <button data-idx="${idx}" class="search-hit w-full text-left px-4 py-2.5 hover:bg-gold/15 border-b border-gold/10 last:border-0 flex items-center justify-between gap-2">
+            <span class="font-display text-sm text-parchment">${m.title}</span>
+            <span class="font-ui text-[10px] uppercase tracking-wider text-goldMuted shrink-0">${m.type}</span>
+          </button>
+        `).join('');
+        searchResults.querySelectorAll('.search-hit').forEach((btn, idx) => {
+          btn.addEventListener('click', () => {
+            matches[idx].action();
+            searchResults.classList.add('hidden');
+            searchInput.value = '';
+          });
+        });
+      }
+      searchResults.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#global-search') && !e.target.closest('#search-results')) {
+        searchResults.classList.add('hidden');
+      }
+    });
+
+    // Mobile nav toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.add('hidden')));
+
+    // =========================================================================
+    // 6B. FASTAPI AUTHENTICATION & USER PAGE (WITH LOCAL PREVIEW FALLBACK)
+    // =========================================================================
+    let currentUser = null;
+    let authMode = 'login'; // 'login' | 'register'
+    let usingFastApi = false;
+
+    const authNavControls = document.getElementById('auth-nav-controls');
+    const authModal = document.getElementById('auth-modal');
+    const authForm = document.getElementById('auth-form');
+    const authError = document.getElementById('auth-error');
+    const authModalTitle = document.getElementById('auth-modal-title');
+    const authSubmitBtn = document.getElementById('auth-submit-btn');
+    const registerRealmWrap = document.getElementById('register-realm-wrap');
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+
+    const userPageModal = document.getElementById('user-page-modal');
+    const userPageStatus = document.getElementById('user-page-status');
+    const apiModeBadge = document.getElementById('api-mode-badge');
+
+    // Helper: LocalStorage fallback store when previewed without FastAPI running
+    const LOCAL_USERS_KEY = 'arda_demo_users_v1';
+    const LOCAL_SESSION_KEY = 'arda_demo_session_v1';
+
+    function getLocalUsers() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveLocalUsers(users) {
+      localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+    }
+
+    async function apiRequest(url, options = {}) {
+      const res = await fetch(url, {
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('NO_BACKEND');
+      }
+      const data = await res.json();
+      if (!res.ok) {
+        const err = new Error(data.detail || 'Request failed');
+        err.isApiError = true;
+        throw err;
+      }
+      usingFastApi = true;
+      return data;
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      authError.classList.add('hidden');
+      const isReg = mode === 'register';
+      authModalTitle.textContent = isReg ? 'Create Account' : 'Sign In';
+      authSubmitBtn.textContent = isReg ? 'Join the Chronicles' : 'Enter Middle-earth';
+      registerRealmWrap.classList.toggle('hidden', !isReg);
+
+      tabLogin.className = !isReg
+        ? 'py-3 bg-gold/15 text-gold font-semibold border-b-2 border-gold'
+        : 'py-3 text-stone-400 hover:text-parchment';
+      tabRegister.className = isReg
+        ? 'py-3 bg-gold/15 text-gold font-semibold border-b-2 border-gold'
+        : 'py-3 text-stone-400 hover:text-parchment';
+    }
+
+    function openAuthModal(mode = 'login') {
+      setAuthMode(mode);
+      authForm.reset();
+      authModal.classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add('hidden');
+    }
+
+    function renderAuthNav() {
+      if (currentUser) {
+        const initial = currentUser.username.charAt(0).toUpperCase();
+        authNavControls.innerHTML = `
+          <button id="open-user-page-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold/15 border border-gold/50 text-gold hover:bg-gold/25 transition-colors">
+            <span class="w-5 h-5 rounded-full bg-gold text-obsidian font-display font-bold text-[11px] flex items-center justify-center">${initial}</span>
+            <span class="max-w-[90px] truncate font-medium">${currentUser.username}</span>
+          </button>
+          <button id="nav-logout-btn" class="hidden sm:inline-block px-2.5 py-1.5 rounded-full border border-stone-600 text-stone-300 hover:border-red-400/60 hover:text-red-300 transition-colors">
+            Log Out
+          </button>
+        `;
+        document.getElementById('open-user-page-btn').addEventListener('click', openUserPage);
+        document.getElementById('nav-logout-btn').addEventListener('click', handleLogout);
+      } else {
+        authNavControls.innerHTML = `
+          <button id="open-login-btn" class="px-3.5 py-1.5 rounded-full bg-gold text-obsidian font-semibold hover:bg-amber-300 transition-colors whitespace-nowrap">
+            Log In
+          </button>
+        `;
+        document.getElementById('open-login-btn').addEventListener('click', () => openAuthModal('login'));
+      }
+      renderLocationPanel();
+    }
+
+    function renderUserPage() {
+      if (!currentUser) return;
+      document.getElementById('user-avatar-badge').textContent = currentUser.username.charAt(0).toUpperCase();
+      document.getElementById('user-page-name').textContent = currentUser.username;
+      document.getElementById('user-page-realm-badge').textContent = currentUser.realm || 'Gondor';
+      document.getElementById('user-page-title-sub').textContent = currentUser.title || 'Chronicle Keeper';
+      document.getElementById('profile-realm').value = currentUser.realm || 'Gondor';
+      document.getElementById('profile-title').value = currentUser.title || '';
+      document.getElementById('profile-bio').value = currentUser.bio || '';
+      document.getElementById('user-joined-label').textContent = currentUser.created_at
+        ? `Joined: ${currentUser.created_at.slice(0, 10)}`
+        : '';
+
+      apiModeBadge.textContent = usingFastApi ? 'FastAPI Live' : 'Local Preview';
+      apiModeBadge.className = usingFastApi
+        ? 'hidden sm:inline-block font-ui text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+        : 'hidden sm:inline-block font-ui text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-300';
+
+      const bookmarks = currentUser.bookmarks || [];
+      document.getElementById('bookmark-count').textContent = `${bookmarks.length} saved`;
+      const listEl = document.getElementById('user-bookmarks-list');
+      if (bookmarks.length === 0) {
+        listEl.innerHTML = `<p class="col-span-full font-ui text-xs text-stone-400">No landmarks saved yet. Click "☆ Save" on any pin in the Interactive Map to bookmark it here.</p>`;
+      } else {
+        listEl.innerHTML = bookmarks.map(locId => {
+          const loc = MAP_LOCATIONS.find(l => l.id === locId);
+          if (!loc) return '';
+          return `
+            <div class="flex items-center justify-between gap-2 bg-cardDark border border-gold/20 rounded-xl px-3.5 py-2.5">
+              <button onclick="jumpToSavedLocation('${loc.id}')" class="text-left group">
+                <div class="font-display text-sm text-parchment group-hover:text-gold transition-colors">${loc.name}</div>
+                <div class="font-ui text-[11px] text-stone-400">${loc.region}</div>
+              </button>
+              <button onclick="toggleLocationBookmark('${loc.id}')" class="font-ui text-xs text-stone-400 hover:text-red-300 px-2 py-1" title="Remove">&times;</button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    window.jumpToSavedLocation = function (locId) {
+      closeUserPage();
+      selectLocation(locId);
+      location.hash = '#map-section';
+    };
+
+    function openUserPage() {
+      if (!currentUser) {
+        openAuthModal('login');
+        return;
+      }
+      userPageStatus.classList.add('hidden');
+      renderUserPage();
+      userPageModal.classList.remove('hidden');
+    }
+
+    function closeUserPage() {
+      userPageModal.classList.add('hidden');
+    }
+
+    function showUserStatus(msg, isError = false) {
+      userPageStatus.textContent = msg;
+      userPageStatus.className = `font-ui text-xs px-4 py-2.5 rounded-xl border ${
+        isError
+          ? 'bg-red-500/15 border-red-400/40 text-red-200'
+          : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200'
+      }`;
+      userPageStatus.classList.remove('hidden');
+    }
+
+    async function checkSession() {
+      try {
+        const data = await apiRequest('/api/me');
+        currentUser = data.user || null;
+      } catch {
+        // Fallback to localStorage demo session if FastAPI is not running
+        const savedUsername = localStorage.getItem(LOCAL_SESSION_KEY);
+        const users = getLocalUsers();
+        currentUser = savedUsername && users[savedUsername] ? users[savedUsername] : null;
+      }
+      renderAuthNav();
+    }
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authError.classList.add('hidden');
+      const username = document.getElementById('auth-username').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const realm = document.getElementById('auth-realm').value;
+
+      try {
+        const endpoint = authMode === 'register' ? '/api/register' : '/api/login';
+        const payload = authMode === 'register' ? { username, password, realm } : { username, password };
+        const data = await apiRequest(endpoint, { method: 'POST', body: JSON.stringify(payload) });
+        currentUser = data.user;
+        closeAuthModal();
+        renderAuthNav();
+        openUserPage();
+      } catch (err) {
+        if (err.isApiError) {
+          authError.textContent = err.message;
+          authError.classList.remove('hidden');
+          return;
+        }
+        // Fallback local mode
+        const users = getLocalUsers();
+        const key = username.toLowerCase();
+        if (authMode === 'register') {
+          if (users[key]) {
+            authError.textContent = 'That username is already taken.';
+            authError.classList.remove('hidden');
+            return;
+          }
+          users[key] = {
+            username,
+            password,
+            realm,
+            title: 'Chronicle Keeper',
+            bio: '',
+            bookmarks: ['minastirith', 'rivendell'],
+            created_at: new Date().toISOString()
+          };
+          saveLocalUsers(users);
+          localStorage.setItem(LOCAL_SESSION_KEY, key);
+          currentUser = users[key];
+        } else {
+          if (!users[key] || users[key].password !== password) {
+            authError.textContent = 'Invalid username or password (create an account first in preview mode).';
+            authError.classList.remove('hidden');
+            return;
+          }
+          localStorage.setItem(LOCAL_SESSION_KEY, key);
+          currentUser = users[key];
+        }
+        closeAuthModal();
+        renderAuthNav();
+        openUserPage();
+      }
+    });
+
+    async function handleLogout() {
+      try {
+        await apiRequest('/api/logout', { method: 'POST' });
+      } catch {
+        localStorage.removeItem(LOCAL_SESSION_KEY);
+      }
+      currentUser = null;
+      closeUserPage();
+      renderAuthNav();
+    }
+
+    document.getElementById('profile-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const realm = document.getElementById('profile-realm').value;
+      const title = document.getElementById('profile-title').value.trim() || 'Chronicle Keeper';
+      const bio = document.getElementById('profile-bio').value.trim();
+
+      try {
+        const data = await apiRequest('/api/profile', {
+          method: 'PUT',
+          body: JSON.stringify({ realm, title, bio })
+        });
+        currentUser = data.user;
+        renderUserPage();
+        renderAuthNav();
+        showUserStatus('Profile updated in the Chronicles.');
+      } catch (err) {
+        if (err.isApiError) {
+          showUserStatus(err.message, true);
+          return;
+        }
+        const users = getLocalUsers();
+        const key = currentUser.username.toLowerCase();
+        if (users[key]) {
+          users[key].realm = realm;
+          users[key].title = title;
+          users[key].bio = bio;
+          saveLocalUsers(users);
+          currentUser = users[key];
+        }
+        renderUserPage();
+        renderAuthNav();
+        showUserStatus('Profile saved (Local Preview Mode).');
+      }
+    });
+
+    window.toggleLocationBookmark = async function (locationId) {
+      if (!currentUser) {
+        openAuthModal('login');
+        return;
+      }
+      try {
+        const data = await apiRequest('/api/bookmarks/toggle', {
+          method: 'POST',
+          body: JSON.stringify({ location_id: locationId })
+        });
+        currentUser = data.user;
+      } catch {
+        const users = getLocalUsers();
+        const key = currentUser.username.toLowerCase();
+        const list = Array.isArray(currentUser.bookmarks) ? [...currentUser.bookmarks] : [];
+        const idx = list.indexOf(locationId);
+        if (idx >= 0) list.splice(idx, 1);
+        else list.push(locationId);
+        currentUser.bookmarks = list;
+        if (users[key]) {
+          users[key].bookmarks = list;
+          saveLocalUsers(users);
+        }
+      }
+      renderLocationPanel();
+      if (!userPageModal.classList.contains('hidden')) {
+        renderUserPage();
+      }
+    };
+
+    // Modal event listeners
+    tabLogin.addEventListener('click', () => setAuthMode('login'));
+    tabRegister.addEventListener('click', () => setAuthMode('register'));
+    document.getElementById('close-auth-btn').addEventListener('click', closeAuthModal);
+    document.getElementById('close-user-page-btn').addEventListener('click', closeUserPage);
+    document.getElementById('done-user-page-btn').addEventListener('click', closeUserPage);
+    document.getElementById('logout-btn').addEventListener('click', handleLogout);
+
+    authModal.addEventListener('click', (e) => { if (e.target === authModal) closeAuthModal(); });
+    userPageModal.addEventListener('click', (e) => { if (e.target === userPageModal) closeUserPage(); });
+
+    // =========================================================================
+    // 7. INITIALIZE APP
+    // =========================================================================
+    renderAges();
+    renderMapPins();
+    renderLocationPanel();
+    renderWizards();
+    renderRealms();
+    renderRelics();
+    renderRingsPeoples();
+    checkSession();
+  </script>
+</body>
+</html>

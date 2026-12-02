@@ -34,6 +34,7 @@ SESSION_COOKIE_NAME = "arda_session"
 app = FastAPI(title="Chronicles of Arda API", version="1.0.0")
 
 
+
 def get_db() -> sqlite3.Connection:
     """Open a SQLite connection with row dictionary access."""
     conn = sqlite3.connect(DB_PATH)
@@ -58,6 +59,7 @@ def init_db() -> None:
                 created_at TEXT NOT NULL
             )
             """
+            
         )
         conn.execute(
             """

@@ -18,10 +18,10 @@ from pathlib import Path
 import secrets
 import sqlite3
 from typing import Optional
-
 from fastapi import Cookie, FastAPI, HTTPException, Response
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
+
 
 # ---------------------------------------------------------------------------
 # Configuration & Database Setup
